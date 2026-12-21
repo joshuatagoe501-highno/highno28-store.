@@ -23,6 +23,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .btn.blue{background:linear-gradient(100deg,#2f66d6,#7b5cff);color:#fff}.btn.pop{background:linear-gradient(100deg,#ff6b5a,#e0479e);color:#fff}.btn.pop:hover{box-shadow:0 12px 30px #e0479e66}.btn.ghost{background:transparent;border-color:#ffffff66;color:#fff}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.spotf{list-style:none;padding:0;margin:18px 0 22px;display:flex;flex-wrap:wrap;gap:8px}.spotf li{padding:8px 14px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff38;font-weight:600;font-size:14px}
 </style>
 <script src="/data.js"></script>
 </head>
@@ -366,7 +367,7 @@ select{font:16px Manrope,sans-serif;height:44px;border-radius:999px;border:1px s
   </div>
   <div class="chips rv" id="chips"></div>
   <div class="products" id="grid"></div>
-  <p class="note">Sample products and prices in Ghana cedis, for demonstration. Replace them with your own catalogue.</p>
+  <p class="note">All prices in Ghana cedis.</p>
 </section>
 
 <style>
@@ -396,7 +397,7 @@ select{font:16px Manrope,sans-serif;height:44px;border-radius:999px;border:1px s
       <div class="kicker"><i></i>Piece of the season</div>
       <h2 id="spotName">The Highno28 automatic</h2>
       <p id="spotDesc">A self-winding movement in a slim polished case, on a hand-stitched leather strap. Drag the watch to see every angle.</p>
-      <div class="specs"><div><b>40 mm</b><span>Steel case</span></div><div><b>42 h</b><span>Power reserve</span></div><div><b>50 m</b><span>Water resistance</span></div></div>
+      <ul class="spotf" id="spotFeat"></ul>
       <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><span class="price" id="spotPrice"></span><button class="btn pop" id="spotAdd" data-add="p5">Add to bag</button><button class="btn ghost" id="spotOpen" data-open="p5">Details</button></div>
     </div>
   </div>
@@ -800,7 +801,7 @@ function applySettings(){
  const n=$('notice');n.hidden=!(S.noticeOn&&S.notice)&&!S.closed;n.textContent=S.closed?(S.closedMsg||'The store is closed for orders right now. You can still browse.'):S.notice;
  $('footText').textContent=S.foot;$('footContact').textContent=[S.phone,S.email,S.addr].filter(Boolean).join(' · ');
  const sp=byId(S.spot)||byId('p5')||P[0];
- if(sp){$('spotPrice').textContent=money(sp.p);$('spotAdd').dataset.add=sp.id;$('spotOpen').dataset.open=sp.id;if(sp.id!=='p5'||S.spot!=='p5'){$('spotName').textContent=sp.n;$('spotDesc').textContent=sp.d||''}const usePic=sp.k!=='watch'||!!sp.img;$('spotView').classList.toggle('pic',usePic);if(usePic)$('spotPic').innerHTML=pic(sp)}
+ if(sp){$('spotPrice').textContent=money(sp.p);$('spotAdd').dataset.add=sp.id;$('spotOpen').dataset.open=sp.id;if(sp.id!=='p5'||S.spot!=='p5'){$('spotName').textContent=sp.n;$('spotDesc').textContent=sp.d||''}$('spotFeat').innerHTML=(sp.f||[]).slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('');const usePic=sp.k!=='watch'||!!sp.img;$('spotView').classList.toggle('pic',usePic);if(usePic)$('spotPic').innerHTML=pic(sp)}
 }
 function refreshAll(){renderCats();renderCatCards();renderGrid();renderCart();applySettings();renderPre();watchRv()}
 applySettings();
