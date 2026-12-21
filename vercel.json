@@ -1,0 +1,264 @@
+{
+ "cleanUrls": false,
+ "rewrites": [
+  {
+   "source": "/_blob/02c23f2f6dcf051dfac93ab276c75b9c",
+   "destination": "/media/02c23f2f6dcf051dfac93ab276c75b9c.mp4"
+  },
+  {
+   "source": "/_blob/0573e13284095121443c9f17ef0fbfc8",
+   "destination": "/media/0573e13284095121443c9f17ef0fbfc8.jpg"
+  },
+  {
+   "source": "/_blob/06427314671c6e5ad12d609ce3d9c9f4",
+   "destination": "/media/06427314671c6e5ad12d609ce3d9c9f4.jpg"
+  },
+  {
+   "source": "/_blob/1172abd01b696b573754df5c4786ea99",
+   "destination": "/media/1172abd01b696b573754df5c4786ea99.jpg"
+  },
+  {
+   "source": "/_blob/1254ca5a9b006cdcdade0b6f0d5d15f1",
+   "destination": "/media/1254ca5a9b006cdcdade0b6f0d5d15f1.jpg"
+  },
+  {
+   "source": "/_blob/18647dbd39c6af8de2b298a33b550b10",
+   "destination": "/media/18647dbd39c6af8de2b298a33b550b10.jpg"
+  },
+  {
+   "source": "/_blob/197003d0a3a76bc76fa3bf166d4bf8af",
+   "destination": "/media/197003d0a3a76bc76fa3bf166d4bf8af.jpg"
+  },
+  {
+   "source": "/_blob/1f0a810c3fadfafbecbf16c0a4c183c1",
+   "destination": "/media/1f0a810c3fadfafbecbf16c0a4c183c1.jpg"
+  },
+  {
+   "source": "/_blob/25a3ecbb71a6c32e39708538baf99c2d",
+   "destination": "/media/25a3ecbb71a6c32e39708538baf99c2d.mp4"
+  },
+  {
+   "source": "/_blob/26f8b9458540d9c1ca71783dba3ba567",
+   "destination": "/media/26f8b9458540d9c1ca71783dba3ba567.mp4"
+  },
+  {
+   "source": "/_blob/29515c65ad8b3b1e8c89b3f1b7bc3baa",
+   "destination": "/media/29515c65ad8b3b1e8c89b3f1b7bc3baa.jpg"
+  },
+  {
+   "source": "/_blob/2a03ad04d2a9bbcf2838dc1415352b96",
+   "destination": "/media/2a03ad04d2a9bbcf2838dc1415352b96.jpg"
+  },
+  {
+   "source": "/_blob/2ad719044440149fb68a2be978be6533",
+   "destination": "/media/2ad719044440149fb68a2be978be6533.jpg"
+  },
+  {
+   "source": "/_blob/351e53c20f877cd539ad09fc399e9c3d",
+   "destination": "/media/351e53c20f877cd539ad09fc399e9c3d.mp4"
+  },
+  {
+   "source": "/_blob/3927a307c45939c6d7ce8370dd534502",
+   "destination": "/media/3927a307c45939c6d7ce8370dd534502.jpg"
+  },
+  {
+   "source": "/_blob/412b15105349eacf38723fc3e0403ef4",
+   "destination": "/media/412b15105349eacf38723fc3e0403ef4.jpg"
+  },
+  {
+   "source": "/_blob/45320e38d1c48523422d830140b33e49",
+   "destination": "/media/45320e38d1c48523422d830140b33e49.mp4"
+  },
+  {
+   "source": "/_blob/4746c4cd7f9bb72f08d678b25657dfc6",
+   "destination": "/media/4746c4cd7f9bb72f08d678b25657dfc6.jpg"
+  },
+  {
+   "source": "/_blob/48777287b0f30f3ded2c9da564333ccb",
+   "destination": "/media/48777287b0f30f3ded2c9da564333ccb.mp4"
+  },
+  {
+   "source": "/_blob/56f0ab38450d072d58b0f122bf92538e",
+   "destination": "/media/56f0ab38450d072d58b0f122bf92538e.jpg"
+  },
+  {
+   "source": "/_blob/60223919b0d69bca8baf7c845c76b53e",
+   "destination": "/media/60223919b0d69bca8baf7c845c76b53e.jpg"
+  },
+  {
+   "source": "/_blob/65be21036c4bb28e8f6c0ba18cfbd72f",
+   "destination": "/media/65be21036c4bb28e8f6c0ba18cfbd72f.jpg"
+  },
+  {
+   "source": "/_blob/66f7531b0d95e6cdfe69792367b361ba",
+   "destination": "/media/66f7531b0d95e6cdfe69792367b361ba.jpg"
+  },
+  {
+   "source": "/_blob/6d967d5f0a1728a30386f241da9447b8",
+   "destination": "/media/6d967d5f0a1728a30386f241da9447b8.mp4"
+  },
+  {
+   "source": "/_blob/6f64a6869295a6194ed0a33b3e5aa7c1",
+   "destination": "/media/6f64a6869295a6194ed0a33b3e5aa7c1.jpg"
+  },
+  {
+   "source": "/_blob/70fbc40035a74b2c979582cdf2c1b7c0",
+   "destination": "/media/70fbc40035a74b2c979582cdf2c1b7c0.jpg"
+  },
+  {
+   "source": "/_blob/722c9a22682be5e9ad3d3ab9b797f8af",
+   "destination": "/media/722c9a22682be5e9ad3d3ab9b797f8af.mp4"
+  },
+  {
+   "source": "/_blob/768d4da322696110704836e05b377540",
+   "destination": "/media/768d4da322696110704836e05b377540.jpg"
+  },
+  {
+   "source": "/_blob/8297ea2c003323cce8dd31738cb1f4f8",
+   "destination": "/media/8297ea2c003323cce8dd31738cb1f4f8.jpg"
+  },
+  {
+   "source": "/_blob/838ef4b584126ea66964f79cfb8d5e00",
+   "destination": "/media/838ef4b584126ea66964f79cfb8d5e00.mp4"
+  },
+  {
+   "source": "/_blob/85ab2d10ed5a69fce796f29a4c664a5a",
+   "destination": "/media/85ab2d10ed5a69fce796f29a4c664a5a.mp4"
+  },
+  {
+   "source": "/_blob/8f3713f0998e50d73b2ce5ada596f781",
+   "destination": "/media/8f3713f0998e50d73b2ce5ada596f781.jpg"
+  },
+  {
+   "source": "/_blob/9d1ab52b1ed3b0283fdf8dde1e15e1ce",
+   "destination": "/media/9d1ab52b1ed3b0283fdf8dde1e15e1ce.jpg"
+  },
+  {
+   "source": "/_blob/a1d590dc1b11876f3ab8267f74c3ee51",
+   "destination": "/media/a1d590dc1b11876f3ab8267f74c3ee51.jpg"
+  },
+  {
+   "source": "/_blob/a1fc357122b0ef57a0a9dd9c6b7e3d4f",
+   "destination": "/media/a1fc357122b0ef57a0a9dd9c6b7e3d4f.mp4"
+  },
+  {
+   "source": "/_blob/a60a7765a2032611714eb5a2637baa03",
+   "destination": "/media/a60a7765a2032611714eb5a2637baa03.jpg"
+  },
+  {
+   "source": "/_blob/ac69916bd8ed8cacc7c8b84ef2ba3578",
+   "destination": "/media/ac69916bd8ed8cacc7c8b84ef2ba3578.jpg"
+  },
+  {
+   "source": "/_blob/b78e71875fd8c3196c66031e336f5079",
+   "destination": "/media/b78e71875fd8c3196c66031e336f5079.mp4"
+  },
+  {
+   "source": "/_blob/b9a32b14af234ed2e5ab4a7fd6da59d8",
+   "destination": "/media/b9a32b14af234ed2e5ab4a7fd6da59d8.jpg"
+  },
+  {
+   "source": "/_blob/bb62db41045bda7b2b46f214ea2dcbe2",
+   "destination": "/media/bb62db41045bda7b2b46f214ea2dcbe2.mp4"
+  },
+  {
+   "source": "/_blob/bd84b42b5196fc851a864723a2bfddfc",
+   "destination": "/media/bd84b42b5196fc851a864723a2bfddfc.jpg"
+  },
+  {
+   "source": "/_blob/be09fb7ddee9a7686707f72cb602a826",
+   "destination": "/media/be09fb7ddee9a7686707f72cb602a826.mp4"
+  },
+  {
+   "source": "/_blob/c35c4f00ef13b068706eabeee2bb8681",
+   "destination": "/media/c35c4f00ef13b068706eabeee2bb8681.jpg"
+  },
+  {
+   "source": "/_blob/c4a00b4319e4c61090a1c9cf12186b15",
+   "destination": "/media/c4a00b4319e4c61090a1c9cf12186b15.jpg"
+  },
+  {
+   "source": "/_blob/c92c4b7cacdd7bcf1658cdd8a61b2db7",
+   "destination": "/media/c92c4b7cacdd7bcf1658cdd8a61b2db7.jpg"
+  },
+  {
+   "source": "/_blob/caf035c4e792d815b591e66a66caae0f",
+   "destination": "/media/caf035c4e792d815b591e66a66caae0f.jpg"
+  },
+  {
+   "source": "/_blob/cfd1e71f303184b145faa57236efb881",
+   "destination": "/media/cfd1e71f303184b145faa57236efb881.mp4"
+  },
+  {
+   "source": "/_blob/cfe12822ae7833b2427124d24bcb8f70",
+   "destination": "/media/cfe12822ae7833b2427124d24bcb8f70.jpg"
+  },
+  {
+   "source": "/_blob/d1f98506e6d4fc08fc4a1ddf2cb5f82f",
+   "destination": "/media/d1f98506e6d4fc08fc4a1ddf2cb5f82f.jpg"
+  },
+  {
+   "source": "/_blob/d7f2d3bd549dc8263c1d4579776a06d2",
+   "destination": "/media/d7f2d3bd549dc8263c1d4579776a06d2.jpg"
+  },
+  {
+   "source": "/_blob/d893bdab9316881c081f270bbc63f952",
+   "destination": "/media/d893bdab9316881c081f270bbc63f952.jpg"
+  },
+  {
+   "source": "/_blob/dbf8653d918e94de7ba2ff1806daa4ff",
+   "destination": "/media/dbf8653d918e94de7ba2ff1806daa4ff.jpg"
+  },
+  {
+   "source": "/_blob/dc0b7d9e07d9547275fc38592273df78",
+   "destination": "/media/dc0b7d9e07d9547275fc38592273df78.mp4"
+  },
+  {
+   "source": "/_blob/e1270320abb801875aaccb9f82d0d726",
+   "destination": "/media/e1270320abb801875aaccb9f82d0d726.mp4"
+  },
+  {
+   "source": "/_blob/e1b9afa8704587c0c63a824a34f29c62",
+   "destination": "/media/e1b9afa8704587c0c63a824a34f29c62.jpg"
+  },
+  {
+   "source": "/_blob/e3faac5a60c40328d4414fea8a47b7c9",
+   "destination": "/media/e3faac5a60c40328d4414fea8a47b7c9.jpg"
+  },
+  {
+   "source": "/_blob/e59ef7725004fdca0110605dbfbaf246",
+   "destination": "/media/e59ef7725004fdca0110605dbfbaf246.jpg"
+  },
+  {
+   "source": "/_blob/eb359853a62571ef79e88971f97605dd",
+   "destination": "/media/eb359853a62571ef79e88971f97605dd.mp4"
+  },
+  {
+   "source": "/_blob/f0497794188adff89c6f22044a8ddef1",
+   "destination": "/media/f0497794188adff89c6f22044a8ddef1.mp4"
+  },
+  {
+   "source": "/_blob/f1dd54d358092d3618405e2ca4c821eb",
+   "destination": "/media/f1dd54d358092d3618405e2ca4c821eb.jpg"
+  },
+  {
+   "source": "/_blob/f5d66aa9d2b25457e921ada71a260653",
+   "destination": "/media/f5d66aa9d2b25457e921ada71a260653.jpg"
+  },
+  {
+   "source": "/admin",
+   "destination": "/admin.html"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/media/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  }
+ ]
+}
