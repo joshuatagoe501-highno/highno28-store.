@@ -24,6 +24,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .spotf{list-style:none;padding:0;margin:18px 0 22px;display:flex;flex-wrap:wrap;gap:8px}.spotf li{padding:8px 14px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff38;font-weight:600;font-size:14px}
+.pothumb{width:72px;height:72px;border-radius:12px;overflow:hidden;flex:none;background:#fff}.pothumb img,.pothumb svg{width:100%;height:100%;object-fit:contain;display:block;aspect-ratio:auto!important}
 </style>
 <script src="/data.js"></script>
 </head>
@@ -66,10 +67,10 @@ header.sc .logo img{height:50px}
 .vopt b{font-size:15px}.vopt small{font-size:12px;color:var(--soft);font-weight:600}
 .vopt.on small{color:var(--acc2)}
 .vopt:disabled{opacity:.45;cursor:not-allowed}
-.pdv{display:flex;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--line)}
-.pdv button{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--line);background:none;font-weight:700;font-size:14px}.pdv button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
-.catbar{display:none;gap:6px;overflow-x:auto;padding:0 20px 12px}
-.catbar button{flex:none;border:1px solid #dde4ee;background:none;color:#3c4a63;border-radius:999px;padding:8px 14px;font-size:14px}
+.pdv{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--line)}
+.pdv button{flex:1 1 auto;min-width:min(30%,120px);padding:0 12px;white-space:nowrap;min-height:40px;border-radius:999px;border:1px solid var(--line);background:none;font-weight:700;font-size:14px}.pdv button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.catbar{display:none;gap:5px;flex-wrap:wrap;justify-content:center;padding:0 8px 10px;touch-action:pan-x pan-y}
+.catbar button{flex:none;border:1px solid #dde4ee;background:none;color:#3c4a63;border-radius:999px;padding:7px 10px;font-size:13px;white-space:nowrap}.catbar button.preb{color:#7b5cff;font-weight:700;border-color:#c9bbff}
 .catbar button.on{background:linear-gradient(90deg,#7b5cff,#e0479e);color:#fff;border-color:transparent}
 @media(max-width:900px){.catbar{display:flex}}
 </style>
@@ -654,7 +655,7 @@ function renderCats(){
  const list=['All',...CATS.map(c=>c.id)];
  $('nav').innerHTML=list.map(c=>`<button data-cat="${c}" class="${c===cat&&!showWish&&view!=='pre'?'on':''}">${lbl(c)}</button>`).join('');
  $('nav').innerHTML+=S.preOn&&P.some(p=>p.pre)?`<button class="preb ${view==='pre'?'on':''}" data-preview>Pre-order</button>`:'';
- $('catbar').innerHTML=$('nav').innerHTML;
+ $('catbar').innerHTML=$('nav').innerHTML;$('catbar').querySelectorAll('button').forEach(b=>{const t={'All products':'All','Home & lifestyle':'Home'}[b.textContent.trim()];if(t)b.textContent=t});
  $('chips').innerHTML=list.map(c=>`<button class="chip ${c===cat&&!showWish?'on':''}" data-cat="${c}">${lbl(c)}</button>`).join('')+`<button class="chip ${showWish?'on':''}" data-wish="1">Wishlist (${wish.length})</button>`;
 }
 function renderCatCards(){
@@ -930,7 +931,7 @@ function openPreorder(id){
  const calc=q=>{const total=pr*q,ship=total>=S.free?0:S.fee,deposit=Math.round(total*dep/100);return{total,ship,deposit,balance:total+ship-deposit}};
  openModal(`<form class="co" id="poForm"><h2>Pre-order ${esc(p.n)}</h2><p style="color:var(--soft);margin:0">Estimated arrival: <b style="color:var(--ink)">${fmtD(eta,true)}</b></p>
  <div class="grid2">
-  <div class="full" style="display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px"><div style="width:72px;height:72px;border-radius:12px;overflow:hidden;flex:none">${pic(p)}</div><div style="flex:1"><b>${esc(p.n)}</b><div style="color:var(--soft);font-size:14px">${money(pr)} each</div></div><div class="qty"><button type="button" id="poDec" aria-label="Decrease">−</button><span id="poQ">1</span><button type="button" id="poInc" aria-label="Increase">+</button></div></div>
+  <div class="full" style="display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px"><div class="pothumb">${pic(p)}</div><div style="flex:1"><b>${esc(p.n)}</b><div style="color:var(--soft);font-size:14px">${money(pr)} each</div></div><div class="qty"><button type="button" id="poDec" aria-label="Decrease">−</button><span id="poQ">1</span><button type="button" id="poInc" aria-label="Increase">+</button></div></div>
   ${p.sz&&p.sz.length?`<label class="full">Option<select id="poOpt" style="font:16px Manrope,sans-serif;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:12px 14px;min-height:46px">${p.sz.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`:''}
   ${modeBlock()}
   <label>Full name<input id="poName" required autocomplete="name"></label>
