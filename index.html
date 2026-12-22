@@ -748,15 +748,16 @@ function openCheckout(){
   cart=[];renderCart();
   $('box').innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="done"><svg width="76" height="76" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#18c4b0"/><path d="M22 37 l10 10 l18 -20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h2>Thank you, ${esc(name)}</h2><p>${saved?`Your order has been placed. We’ll send your tracking code by email and text as soon as Highno28 confirms your order.</p><p>${order.pay==='Pay on delivery'?`Please have <b>${money(order.total)}</b> ready to pay when your order arrives. `:''}The Highno28 team will contact you to confirm delivery.${guest?'':' You can also follow it in My account.'}`:`Your order reference is <b>${ref}</b>. It could not be sent to the store. Please check your connection and try again, or contact Highno28.`}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${saved?(guest?'':'<a class="btn pop" href="#account" data-close>View in My account</a>'):''}<button class="btn blue" data-close>Continue shopping</button></div></div>`});
 }
-function setCat(c){cat=c;showWish=false;renderCats();renderGrid();$('shop').scrollIntoView({behavior:RM?'auto':'smooth'})}
+function toShop(){if(view!=='shop'){setView('shop');history.replaceState(null,'','#shop')}}
+function setCat(c){toShop();cat=c;showWish=false;renderCats();renderGrid();$('shop').scrollIntoView({behavior:RM?'auto':'smooth'})}
 
 document.addEventListener('click',e=>{
  const tk=e.target.closest('[data-trk]');if(tk){trkCodeVal=tk.dataset.trk;$('trkCode').value=trkCodeVal;setTimeout(()=>$('trkForm').requestSubmit(),50)}
  if(e.target.closest('[data-preview]')){closeAll();location.hash='preorder';return}
  const pr=e.target.closest('[data-preid]');if(pr){openPreorder(pr.dataset.preid);return}
  const g=e.target.closest('[data-go]');if(g){closeAll();if(view==='pre')setView('shop');setCat(g.dataset.go);return}
- const c=e.target.closest('[data-cat]');if(c){if(view==='pre'){setView('shop');history.replaceState(null,'','#shop')}cat=c.dataset.cat;showWish=false;renderCats();renderGrid();if(!c.classList.contains('chip'))$('shop').scrollIntoView({behavior:RM?'auto':'smooth'});return}
- if(e.target.closest('[data-wish]')){showWish=true;renderCats();renderGrid();return}
+ const c=e.target.closest('[data-cat]');if(c){toShop();cat=c.dataset.cat;showWish=false;renderCats();renderGrid();if(!c.classList.contains('chip'))$('shop').scrollIntoView({behavior:RM?'auto':'smooth'});return}
+ if(e.target.closest('[data-wish]')){toShop();showWish=true;renderCats();renderGrid();return}
  const a=e.target.closest('[data-add]');if(a){const p=byId(a.dataset.add);if(!p)return;if(soldOut(p)){toast('Sorry, this item is sold out');return}if((p.sz&&p.sz.length)||hasVars(p))openProduct(p.id);else addToCart(p.id,'',1,a.closest('.p')?.querySelector('.art')||a);return}
  const o=e.target.closest('[data-open]');if(o){openProduct(o.dataset.open);return}
  const w=e.target.closest('[data-wishid]');if(w){const id=w.dataset.wishid;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];w.classList.toggle('on',wish.includes(id));w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop');toast(wish.includes(id)?'Saved to your wishlist':'Removed from wishlist');renderCats();if(showWish)renderGrid();renderCart();return}
@@ -768,7 +769,7 @@ document.addEventListener('click',e=>{
  if(e.target.id==='keepShop'){closeAll();setCat('All')}
 });
 $('cartBtn').onclick=openDrawer;$('ordBtn').onclick=()=>{closeAll();location.hash='account'};$('closeDrawer').onclick=closeAll;
-$('wishBtn').onclick=()=>{showWish=true;renderCats();renderGrid();$('shop').scrollIntoView({behavior:RM?'auto':'smooth'})};
+$('wishBtn').onclick=()=>{toShop();showWish=true;renderCats();renderGrid();$('shop').scrollIntoView({behavior:RM?'auto':'smooth'})};
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();showWish=false;renderCats();renderGrid()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('shop').scrollIntoView({behavior:RM?'auto':'smooth'})});
 $('sort').addEventListener('change',e=>{sort=e.target.value;renderGrid()});
