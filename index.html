@@ -81,14 +81,14 @@ header.sc .logo img{height:50px}
 <header id="hdr">
   <div class="wrap bar">
     <a class="logo" href="#top"><img src="logo.png" alt="Highno28 Enterprise"></a>
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search products, brands and categories" aria-label="Search products"><button class="sbtn" type="button" id="qGo">Search</button></label>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search products"><button class="sbtn" type="button" id="qGo" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></label>
     <div class="tools">
-      <button class="acct" id="ordBtn" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><small id="acctHi">Hello, sign in</small><b>Account &amp; orders</b></span></button>
+      <button class="acct" id="ordBtn" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><small id="acctHi">Akwaaba</small><b>My Highno28</b></span></button>
       <button class="icon" id="wishBtn" aria-label="Wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="count" id="wishCount"></span></button>
-      <button class="cartb" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="count" id="cartCount"></span><b>Cart</b></button>
+      <button class="cartb" id="cartBtn" aria-label="Open your bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="cartCount"></span><b>Bag</b></button>
     </div>
   </div>
-  <div class="dept"><div class="wrap"><nav class="nav" id="nav" aria-label="Categories"></nav><a href="#deals" class="dl">Today’s deals</a><a href="#track">Track order</a><a href="#contact">Help</a></div></div>
+  <div class="dept"><div class="wrap"><nav class="nav" id="nav" aria-label="Categories"></nav><a href="#deals" class="dl">The Highno28 edit</a><a href="#track">Track order</a><a href="#contact">Help</a></div></div>
   <div class="catbar" id="catbar"></div>
 </header>
 
@@ -137,7 +137,7 @@ header.sc .logo img{height:50px}
         <div class="kicker"><i></i><span id="hKick">The winter collection is here</span></div>
         <h1><span><b id="h1a">Fine things</b></span><span><b id="h1b">for every part</b></span><span><b id="h1c">of your life</b></span></h1>
         <p id="hSub">Tailored fashion, refined electronics and objects for the home, chosen with care and delivered across Ghana.</p>
-        <div class="acts"><a class="btn pop" href="#shop">Shop now</a><a class="btn ghost" href="#deals">Today’s deals</a></div>
+        <div class="acts"><a class="btn pop" href="#shop">Shop the collection</a><a class="btn ghost" href="#deals">See the edit</a></div>
       </div>
       <div class="stage" id="stage">
         <svg class="fb" viewBox="0 0 600 490" aria-hidden="true"><ellipse cx="300" cy="440" rx="250" ry="24" fill="#08111f"/><rect x="90" y="300" width="140" height="140" rx="6" fill="#1b2d4d"/><rect x="250" y="250" width="120" height="190" rx="6" fill="#1f3356"/><rect x="390" y="330" width="140" height="110" rx="6" fill="#1b2d4d"/><path d="M110 300 L120 215 H200 L210 300 Z" fill="#1e4a8a"/><path d="M135 215 C135 170 185 170 185 215" fill="none" stroke="#cfe0f7" stroke-width="7"/><rect x="280" y="150" width="60" height="100" rx="12" fill="#cfe0f7"/><rect x="297" y="126" width="26" height="26" rx="4" fill="#9cc0f0"/><path d="M410 325 V290 a50 50 0 0 1 100 0 V325" fill="none" stroke="#eef2f8" stroke-width="10"/></svg>
@@ -146,9 +146,9 @@ header.sc .logo img{height:50px}
       </div>
     </div>
     <div class="hside">
-      <a class="htile t1" href="#preorder" id="tilePre"><small>Pre-order</small><b>Reserve now, pay <span id="tileDep">30%</span> today</b><span>See pre-orders →</span></a>
-      <a class="htile t2" href="#delivery"><small>Delivery</small><b>Free delivery over <span id="perkFree">GH₵ 1,500</span></b><span>Dispatched within 24 hours →</span></a>
-      <a class="htile t3" href="#returns"><small>Returns</small><b>30-day returns</b><span>No questions asked →</span></a>
+      <a class="htile t1" href="#preorder" id="tilePre"><small>Pre-order</small><b>Reserve it with <span id="tileDep">30%</span></b><span>Pay the rest when it lands →</span></a>
+      <a class="htile t2" href="#delivery"><small>Delivery</small><b>Free over <span id="perkFree">GH₵ 1,500</span></b><span>On its way within 24 hours →</span></a>
+      <a class="htile t3" href="#returns"><small>Returns</small><b>30 days to decide</b><span>No questions asked →</span></a>
     </div>
   </div>
 </section>
@@ -320,7 +320,7 @@ body.ordv .hero,body.ordv .marquee,body.ordv .cats,body.ordv #shop,body.ordv .sp
 @media(max-width:760px){.cats .grid{grid-template-columns:minmax(0,1fr)}.cat{min-height:180px}.cat svg{width:130px;height:130px}}
 </style>
 <section class="wrap cats">
-  <div class="sechead"><div><h2>Shop by department</h2></div></div>
+  <div class="sechead"><div><h2>Shop by world</h2></div></div>
   <div class="grid" id="catCards"></div>
 </section>
 
@@ -359,8 +359,8 @@ select{font:16px Manrope,sans-serif;height:44px;border-radius:999px;border:1px s
 .empty{grid-column:1/-1;padding:48px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:22px}
 .note{font-size:13px;color:var(--soft);margin-top:20px}
 </style>
-<section class="wrap rowsec homeonly" id="deals" hidden><div class="rowbox"><div class="rhead"><h2 id="dealH">Today’s deals<span class="tagl" id="dealN"></span></h2><button class="rlink" data-sale="1">See all deals →</button></div><div class="hrow" id="dealRow"></div></div></section>
-<section class="wrap rowsec homeonly" id="newin" hidden><div class="rowbox"><div class="rhead"><h2>New arrivals</h2><button class="rlink" data-cat="All">See everything →</button></div><div class="hrow" id="newRow"></div></div></section>
+<section class="wrap rowsec homeonly" id="deals" hidden><div class="rowbox"><div class="rhead"><h2 id="dealH">The Highno28 edit<span class="tagl" id="dealN"></span></h2><button class="rlink" data-sale="1">All offers →</button></div><div class="hrow" id="dealRow"></div></div></section>
+<section class="wrap rowsec homeonly" id="newin" hidden><div class="rowbox"><div class="rhead"><h2>Just landed</h2><button class="rlink" data-cat="All">Shop everything →</button></div><div class="hrow" id="newRow"></div></div></section>
 <section class="wrap" id="shop">
  <div class="shoplay">
   <aside class="filters" id="filters" aria-label="Filters">
@@ -707,7 +707,7 @@ function renderGrid(){
   <div class="info"><h3 data-open="${esc(p.id)}">${esc(p.n)}</h3>${revLine(p)}
   <span class="price">${hasVars(p)?'<small style="font-weight:600;color:var(--soft);font-size:12px">From </small>':''}${money(p.p)}${p.o?`<s>${money(p.o)}</s>`:''}</span>
   ${p.o?`<span class="save">You save ${money(p.o-p.p)}</span>`:''}${+p.p>=+S.free?'<span class="fd">Free delivery</span>':''}
-  <div class="act">${soldOut(p)&&preOK(p)?`<button class="add pre" data-preid="${esc(p.id)}">Pre-order</button>`:soldOut(p)?'<button class="add soldout" disabled>Sold out</button>':`<button class="add" data-add="${esc(p.id)}">${hasVars(p)||(p.sz&&p.sz.length)?'Choose options':'Add to cart'}</button>`}</div></div></article>`).join(''):`<div class="empty">${showWish?'Your wishlist is empty. Tap the heart on any product to save it.':(P.length?'No products match your search.':'Loading products…')}</div>`;
+  <div class="act">${soldOut(p)&&preOK(p)?`<button class="add pre" data-preid="${esc(p.id)}">Pre-order</button>`:soldOut(p)?'<button class="add soldout" disabled>Sold out</button>':`<button class="add" data-add="${esc(p.id)}">${hasVars(p)||(p.sz&&p.sz.length)?'Choose options':'Add to bag'}</button>`}</div></div></article>`).join(''):`<div class="empty">${showWish?'Your wishlist is empty. Tap the heart on any product to save it.':(P.length?'No products match your search.':'Loading products…')}</div>`;
  renderRows();
  watchRv();
 }
@@ -717,7 +717,7 @@ function renderRows(){
  const deals=P.filter(p=>p.o&&!soldOut(p)).sort((a,b)=>pct(b)-pct(a));
  const few=deals.length<4,pick=few?[...deals,...P.filter(p=>!p.o&&!soldOut(p)&&!p.pre).sort((a,b)=>b.p-a.p)].slice(0,12):deals;
  $('deals').hidden=pick.length<3;$('dealRow').innerHTML=pick.map(miniCard).join('');$('dealN').textContent=deals.length?`Up to ${pct(deals[0])}% off`:'';
- $('dealH').firstChild.textContent=few?'Top picks & deals':'Today’s deals';
+ $('dealH').firstChild.textContent=few?'The Highno28 edit':'Offers this week';
  const fresh=P.filter(p=>p.t==='New'&&!p.o).slice(0,14);
  $('newin').hidden=fresh.length<3;$('newRow').innerHTML=fresh.map(miniCard).join('');
 }
@@ -1419,9 +1419,95 @@ footer .paybar,footer .legal{display:flex}
 .wafab[hidden]{display:none}
 @media(max-width:600px){.wafab span{display:none}.wafab{padding:13px}}
 </style>
+<style id="identity">
+/* ===== Highno28 identity layer ===== */
+:root{--ink2:#0b1730;--gold:#e8b43a;--grad:linear-gradient(100deg,#7b5cff,#e0479e);--bg:light-dark(#f6f4f0,#0a1322)}
+h1,h2,h3,.sechead h2,.rhead h2{font-family:Jost,system-ui,sans-serif;font-weight:500;letter-spacing:-.005em}
+.btn{border-radius:999px}
+.btn.pop{background:var(--ink2);color:#fff}.btn.pop:hover{background:#16307a}
+.btn.blue{background:var(--grad)}
+.hbanner .btn.pop{background:#fff;color:var(--ink2)}
+.btn.ghost{border-color:#ffffff80}
+/* top strip: navy + gold */
+.topstrip{background:var(--ink2);color:#b9c4d8}.topstrip b{color:var(--gold)}
+/* header: white, rainbow signature line */
+header{box-shadow:none;border-bottom:0}
+header::after{content:"";display:block;height:3px;background:var(--rainbow)}
+.bar .search{border:1px solid #d9dee8;border-radius:999px;background:#f6f4f0;padding-left:18px}
+.bar .search:focus-within{border-color:var(--ink2);box-shadow:0 0 0 4px #0b17301a;background:#fff}
+.bar .search .sbtn{width:46px;padding:0;margin:4px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink2)}
+.bar .search .sbtn svg{width:18px;height:18px;color:#fff}.bar .search .sbtn:hover{background:#16307a}
+.bar .search>svg{display:none}
+.acct small{color:#b8860b;font-weight:700;letter-spacing:.02em}
+.cartb .count,.count{background:var(--grad)}
+/* department bar: quiet, navy text, underline on the active world */
+.dept{background:#fff;color:var(--ink2);border-top:1px solid #eceff4}
+.dept .nav button{color:#3c4a63;font-weight:600;border-radius:0;position:relative}
+.dept .nav button:hover,.dept .nav button.on{background:none;color:var(--ink2)}
+.dept .nav button::after{display:block;left:14px;right:14px;bottom:2px}
+.dept .nav button.on::after,.dept .nav button:hover::after{transform:none}
+.dept .nav button.preb{color:#7b5cff}
+.dept a{color:#3c4a63;font-weight:600}.dept a:hover{background:none;color:var(--ink2)}
+.dept .dl{color:#b8860b;font-weight:800}
+/* hero: wide banner, no department sidebar */
+.hdepts{display:none}
+.hero .wrap.hgrid{grid-template-columns:minmax(0,1fr) 270px}
+.hbanner{border-radius:20px}
+.hero h1{font-weight:400;font-size:clamp(34px,4vw,56px)}
+.htile{border-radius:20px;background:var(--card)!important;color:var(--ink2);border:1px solid var(--line);padding:18px 20px}
+.htile small{color:#b8860b;opacity:1}
+.htile b{font-family:Jost,sans-serif;font-weight:500;font-size:22px}
+.htile span{color:var(--soft);opacity:1}.htile b span{font-size:inherit;color:inherit;font-weight:inherit}
+.htile::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0}
+.htile.t1::before{background:#7b5cff}.htile.t2::before{background:#18c4b0}.htile.t3::before{background:#ff6b5a}
+.htile:hover{filter:none;border-color:#c9d2e0;box-shadow:0 10px 30px #0b173014}
+@media(max-width:1100px){.hero .wrap.hgrid{grid-template-columns:minmax(0,1fr) 240px}}
+@media(max-width:860px){.hero .wrap.hgrid{grid-template-columns:minmax(0,1fr)}}
+/* marquee: slimmer, navy with gold stars */
+.marquee{background:var(--ink2);animation:none;padding-block:10px}
+.marquee div{color:#e6ebf3;font-family:Jost,sans-serif;font-weight:400;font-size:16px;text-shadow:none}
+.marquee span::before{color:var(--gold)}
+/* worlds */
+.cat{border-radius:20px}
+/* edit rows */
+.rowbox{border-radius:20px;border:0;box-shadow:0 1px 2px #0b17300d;padding:18px 20px 20px}
+.rhead .tagl{background:var(--grad);border-radius:999px;font-family:Manrope,sans-serif}
+.rlink{color:var(--ink2);border-bottom:1px solid currentColor;padding:2px 0;border-radius:0}
+.mc{border-radius:14px;background:light-dark(#f6f4f0,#16264a)}
+.mc .art{border-radius:14px;margin:0}
+.mc .off{background:var(--grad);border-radius:999px}
+/* shop: cards with space, not a gridline wall */
+.shopmain{border:0;border-radius:20px;box-shadow:0 1px 2px #0b17300d;padding:20px}
+.filters{border:0;border-radius:20px;box-shadow:0 1px 2px #0b17300d}
+.fdept button.on{background:light-dark(#f1eefc,#1a2b4a);color:#5b3fd6}
+.fchk input{accent-color:#7b5cff}
+.chip{border-radius:999px}.chip.on{background:var(--ink2);border-color:var(--ink2)}
+.products{background:none;border:0;border-radius:0;overflow:visible;gap:18px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.p{border-radius:16px;background:var(--card);border:1px solid transparent}
+.p:hover{box-shadow:0 14px 34px #0b17301f;border-color:#e6e2da}
+.p .art{border-radius:16px 16px 0 0;background:light-dark(#f6f4f0,#fff)}
+.tag{border-radius:999px}.tag.sale{background:var(--grad)}
+.p h3{font-family:Manrope,sans-serif;font-weight:600}
+.p .price{font-family:Jost,sans-serif;font-weight:500;font-size:19px;color:var(--ink2)}
+:root[data-theme=dark] .p .price{color:#fff}
+.save{color:#c13584}
+.fd{color:#0e8f80}
+.p .add{background:none;border:1.5px solid var(--ink2);color:var(--ink2);border-radius:999px;font-weight:800}
+.p .add:hover{background:var(--ink2);color:#fff}
+.p .add.pre{background:none;border-color:#7b5cff;color:#7b5cff}.p .add.pre:hover{background:#7b5cff;color:#fff}
+.rate .st,.rv1 .st,.rstars button.on{color:var(--gold)}
+/* promise + news */
+.promise .it{border-radius:20px;border:0;box-shadow:0 1px 2px #0b17300d}
+.news{background:var(--ink2)}
+footer{border-top:0}footer::before{content:"";display:block;height:4px;background:var(--rainbow)}
+.wafab{background:#0f7a4f}
+@media(prefers-color-scheme:dark){.p .price,.htile{color:var(--ink)}.rlink{color:var(--ink)}}
+@media(max-width:900px){.dept{display:none}.catbar button.on{background:var(--ink2);border-color:var(--ink2)}.catbar button{border-radius:999px}.products{gap:10px}}
+</style>
 <style id="phone3">
 @media(max-width:600px){
- #grid.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+ #grid.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #grid .p{border-radius:12px}#grid .p .art{border-radius:12px 12px 0 0}#grid .add{border-width:1px}
  #grid .p .info{padding:6px 6px 7px;gap:2px}
  #grid .p h3{font-size:11.5px;line-height:1.25;min-height:2.5em}
  #grid .price{font-size:12.5px;line-height:1.2}#grid .price s{display:block;font-size:10px;margin:0}

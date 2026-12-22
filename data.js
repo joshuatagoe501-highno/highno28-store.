@@ -271,7 +271,7 @@
         }
       } catch (e) {}
       window.H28_signedIn = !!customer;
-      try { const hi = () => { const el = document.getElementById('acctHi'); if (!el) return setTimeout(hi, 50); const m = (customer && customer.user_metadata) || {}; el.textContent = customer ? 'Hello, ' + (String(m.first_name || m.name || '').trim().split(' ')[0] || 'there') : 'Hello, sign in'; }; hi(); } catch (e) {}
+      try { const hi = () => { const el = document.getElementById('acctHi'); if (!el) return setTimeout(hi, 50); const m = (customer && customer.user_metadata) || {}; el.textContent = customer ? 'Akwaaba, ' + (String(m.first_name || m.name || '').trim().split(' ')[0] || 'friend') : 'Akwaaba'; }; hi(); } catch (e) {}
       if (/[?&](welcome|reset)=1/.test(location.search) && location.hash !== '#account') {
         if (/[?&]welcome=1/.test(location.search)) history.replaceState(null, '', location.pathname + '#account'); else location.hash = '#account';
         window.dispatchEvent(new HashChangeEvent('hashchange'));
