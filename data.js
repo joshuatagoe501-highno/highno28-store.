@@ -253,6 +253,14 @@
           customer = session.user;
           uid = 'u-' + session.user.id; tok = '';
           try { const { data: n } = await sb.rpc('claim_guest', { p_uid: webUid, p_token: webTok }); if (n) myCache = null; } catch (e) {}
+          try {
+            const m = session.user.user_metadata || {};
+            const mine = await getMy(true);
+            if (!mine.profile || (!mine.profile.phone && !mine.profile.email)) {
+              const prof = { ...(mine.profile || {}), name: (mine.profile && mine.profile.name) || m.name || '', email: session.user.email || m.contact_email || '', phone: (session.user.phone ? '+' + String(session.user.phone).replace(/^\+/, '') : '') || m.contact_phone || '' };
+              await sb.rpc('save_my_profile', { p_uid: uid, p_token: tok, p_profile: prof }); myCache = null;
+            }
+          } catch (e) {}
         }
       } catch (e) {}
       window.H28_signedIn = !!customer;
@@ -390,6 +398,7 @@
       <form id="abForm">
         ${isUp ? '<div class="nm2"><label>First name<input id="abFirst" autocomplete="given-name" required></label><label>Last name<input id="abLast" autocomplete="family-name" required></label></div>' : ''}
         ${authBy === 'email' ? '<label>Email<input id="abId" type="email" autocomplete="email" required></label>' : '<label>Phone number<input id="abId" type="tel" autocomplete="tel" placeholder="024 123 4567" required></label>'}
+        ${isUp ? (authBy === 'email' ? '<label>Phone number <span class="pwhint">for order updates by text</span><input id="abContact" type="tel" autocomplete="tel" placeholder="024 123 4567" required></label>' : '<label>Email <span class="pwhint">for order updates and receipts</span><input id="abContact" type="email" autocomplete="email" required></label>') : ''}
         ${isReset ? '' : isUp ? pwPair('abPass', 'abPass2', 'Password') : pwField('abPass', 'Password', 'current-password')}
         <button class="go" type="submit">${isReset ? 'Send me a code' : isUp ? 'Create account' : 'Sign in'}</button>
         <div class="msg" id="abMsg" aria-live="polite"></div>
@@ -422,7 +431,10 @@
         if (isUp) {
           const first = document.getElementById('abFirst').value.trim(), last = document.getElementById('abLast').value.trim();
           const name = (first + ' ' + last).trim();
-          const { data, error } = await sb.auth.signUp({ ...idObj, password, options: { data: { name, first_name: first, last_name: last }, emailRedirectTo: location.origin + '/?welcome=1' } });
+          const contactRaw = document.getElementById('abContact').value.trim();
+          const contact = authBy === 'email' ? { contact_phone: normPhone(contactRaw) } : { contact_email: contactRaw.toLowerCase() };
+          if (authBy === 'email' && !/^\+\d{9,15}$/.test(contact.contact_phone)) { msg.className = 'msg err'; msg.textContent = 'Enter a valid phone number for order updates, e.g. 024 123 4567.'; btn.disabled = false; return; }
+          const { data, error } = await sb.auth.signUp({ ...idObj, password, options: { data: { name, first_name: first, last_name: last, ...contact }, emailRedirectTo: location.origin + '/?welcome=1' } });
           if (error) throw error;
           if (data.session) { location.hash = '#account'; location.reload(); return; }
           if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('already registered');
