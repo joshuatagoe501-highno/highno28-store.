@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Highno28 delivery</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0b1730;background:linear-gradient(160deg,#0b1730,#1e3f80 55%,#5b3fd6);display:flex;flex-direction:column;align-items:center;padding:20px 14px 30px}
+  .card{width:min(460px,100%);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px #0007}
+  .top{padding:20px 20px 6px;text-align:center}
+  .top img{height:54px}
+  h1{font-size:22px;margin:8px 0 2px}
+  .sub{color:#5b6b85;margin:0}
+  .order{margin:14px 20px 0;padding:12px 14px;border-radius:14px;background:#f2f5fb;font-size:14px}
+  .order b{font-size:15px}
+  #map{height:240px;margin:14px 0 0;background:#e9eef6}
+  .ctrl{padding:16px 20px 20px;display:grid;gap:10px}
+  .btn{min-height:56px;border:0;border-radius:999px;font-weight:800;font-size:17px;color:#fff;cursor:pointer;background:linear-gradient(100deg,#18c4b0,#0d8a9a)}
+  .btn.stop{background:linear-gradient(100deg,#ff6b5a,#e0479e)}
+  .btn:disabled{opacity:.6}
+  .st{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;color:#3c4a63;min-height:22px;text-align:center}
+  .dot{width:10px;height:10px;border-radius:50%;background:#9aa6b6;flex:none}
+  .dot.on{background:#18c4b0;box-shadow:0 0 0 0 #18c4b088;animation:p 1.6s infinite}
+  @keyframes p{70%{box-shadow:0 0 0 10px #18c4b000}100%{box-shadow:0 0 0 0 #18c4b000}}
+  .tip{font-size:13px;color:#5b6b85;text-align:center;margin:0}
+  .end{padding:30px 22px;text-align:center}
+  .rider{font-size:26px;line-height:1;filter:drop-shadow(0 3px 4px #0005)}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="top"><img src="/logo.png" alt="Highno28"><h1>Delivery tracking</h1><p class="sub" id="sub">Checking your delivery link…</p></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+  const sb = supabase.createClient('https://mqsrmfosyldslumlmwey.supabase.co', 'sb_publishable_DsRlPcve42A3glrlEGbbHg_CLYBcFUI', { auth: { persistSession: false } });
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const [ref, token] = decodeURIComponent(location.hash.slice(1)).split('.');
+  const card = document.getElementById('card'), sub = document.getElementById('sub');
+  const ended = t => { card.innerHTML = `<div class="top"><img src="/logo.png" alt="Highno28"></div><div class="end"><h1>${t}</h1><p class="sub">Ask Highno28 for a new link if you still need to share your location.</p></div>`; };
+  if (!ref || !token) { ended('This link is incomplete'); return; }
+
+  let watchId = null, lastSent = 0, wake = null, map = null, marker = null, sending = false;
+  async function init() {
+    const { data, error } = await sb.rpc('driver_order', { p_ref: ref, p_token: token });
+    if (error || !data) { ended('This delivery link has ended'); return; }
+    sub.textContent = 'Share your location while you deliver this order.';
+    card.insertAdjacentHTML('beforeend', `
+      <div class="order"><b>${esc(data.ref)}</b><div>For ${esc(data.first || 'the customer')}${data.city ? ', ' + esc(data.city) : ''}</div>
+      <div style="color:#5b6b85">${(data.items || []).map(i => esc(i.q + ' × ' + i.n)).join(' · ')}</div></div>
+      <div id="map"></div>
+      <div class="ctrl"><button class="btn" id="go">Start sharing my location</button>
+      <div class="st"><span class="dot" id="dot"></span><span id="st">Not sharing yet.</span></div>
+      <p class="tip">Keep this page open on your phone while you deliver. Tap Stop when the order is handed over.</p></div>`);
+    map = L.map('map', { zoomControl: false }).setView([5.6037, -0.187], 12);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(map);
+    document.getElementById('go').onclick = () => (watchId == null ? start() : stop());
+  }
+  const setSt = (t, on) => { document.getElementById('st').textContent = t; document.getElementById('dot').className = 'dot' + (on ? ' on' : ''); };
+  async function send(pos) {
+    const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+    if (!marker) { marker = L.marker([lat, lng], { icon: L.divIcon({ className: '', html: '<div class="rider">🛵</div>', iconSize: [30, 30], iconAnchor: [15, 15] }) }).addTo(map); map.setView([lat, lng], 16); }
+    else { marker.setLatLng([lat, lng]); map.panTo([lat, lng]); }
+    const now = Date.now();
+    if (sending || now - lastSent < 8000) return;
+    sending = true;
+    try {
+      const { error } = await sb.rpc('update_location', { p_ref: ref, p_token: token, p_lat: lat, p_lng: lng, p_acc: accuracy || 0 });
+      if (error) { if (/ended/i.test(error.message)) { stop(); ended('Highno28 has ended live tracking for this order'); return; } throw error; }
+      lastSent = now; setSt('Sharing live with the customer · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), true);
+    } catch (e) { setSt('Connection problem. Still trying…', false); }
+    finally { sending = false; }
+  }
+  async function start() {
+    if (!navigator.geolocation) { setSt('This phone cannot share its location.', false); return; }
+    setSt('Finding your location… allow location access if asked.', false);
+    watchId = navigator.geolocation.watchPosition(send, err => {
+      setSt(err.code === 1 ? 'Location access is blocked. Allow it in your browser settings and try again.' : 'Cannot find your location yet. Move to an open area.', false);
+      if (err.code === 1) stop();
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+    const b = document.getElementById('go'); b.textContent = 'Stop sharing'; b.classList.add('stop');
+    try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  }
+  function stop() {
+    if (watchId != null) navigator.geolocation.clearWatch(watchId);
+    watchId = null; try { wake && wake.release(); } catch (e) {} wake = null;
+    const b = document.getElementById('go'); if (b) { b.textContent = 'Start sharing my location'; b.classList.remove('stop'); }
+    setSt('Not sharing.', false);
+  }
+  document.addEventListener('visibilitychange', async () => { if (!document.hidden && watchId != null && !wake) { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} } });
+  init();
+})();
+</script>
+</body>
+</html>

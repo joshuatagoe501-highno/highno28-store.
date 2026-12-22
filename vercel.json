@@ -252,6 +252,10 @@
   {
    "source": "/admin",
    "destination": "/admin.html"
+  },
+  {
+   "source": "/driver",
+   "destination": "/driver.html"
   }
  ],
  "headers": [

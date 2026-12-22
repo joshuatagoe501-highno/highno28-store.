@@ -255,7 +255,7 @@ body.ordv .hero,body.ordv .marquee,body.ordv .cats,body.ordv #shop,body.ordv .sp
 .mo .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .mo .cols>div{background:var(--bg);border-radius:16px;padding:14px 16px}
 .mo h4{margin:0 0 8px;font-family:Jost,sans-serif;font-weight:600;font-size:15px}
-.mo .ln{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}
+.mo .ln{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}.mo .ln>span:first-child{min-width:5em}.mo .ln>span:last-child{text-align:right}
 .mo .ev{border-left:3px solid var(--line);padding-left:12px;display:grid;gap:8px;font-size:14px}
 .mo .ev small{color:var(--soft)}
 @media(max-width:700px){.mo .cols{grid-template-columns:minmax(0,1fr)}.track span{font-size:10px}}
@@ -264,6 +264,7 @@ body.ordv .hero,body.ordv .marquee,body.ordv .cats,body.ordv #shop,body.ordv .sp
   <div class="myhead"><div class="wrap"><div class="kicker" style="color:#ffe08a"><i></i>My account</div><h1 id="accHello">My account</h1><p id="accSub">Your orders, live tracking and saved delivery details, all in one place.</p>
     <div class="acctabs"><button class="on" data-acc="orders">My orders</button><button data-acc="details">Saved details</button><a href="#track">Track with a code</a></div></div></div>
   <div class="wrap mylist">
+    <div id="authBox"></div>
     <div class="accpane on" id="acc-orders"><div id="myList" style="display:grid;gap:18px"><div class="empty">Loading your orders…</div></div></div>
     <div class="accpane" id="acc-details">
       <form class="prof" id="profForm"><h3 style="font-size:24px">Saved delivery details</h3><p class="pnote" style="margin:0">We fill these in for you at checkout. Only you can see them.</p>
@@ -831,6 +832,7 @@ function orderHtml(o,pub){
   const ev=[...(o.track||[])].sort((a,b)=>b.at-a.at);
   return `<article class="mo"><div class="hd"><div><b>${esc(o.ref)}</b> ${o.type==='preorder'?'<span class="tag t-Pre" style="margin-inline-start:6px">Pre-order</span>':''}<div class="pnote">${pub&&o.first?esc(o.first)+' · ':''}Placed ${new Date(o.at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · ${money(o.total)}${o.eta?' · arrives by '+fmtD(new Date(o.eta),true):''}</div></div><span class="st ${c?'c':done?'d':''}">${esc(c?'Cancelled':stageLabel(o.status))}</span></div>
   ${c?'<p class="pnote" style="margin:0">This order was cancelled. Contact Highno28 if you have questions.</p>':`<div class="track">${stg.map((s,i)=>`<div class="${i<=idx?'ok':''} ${i===idx&&!done?'now':''}"><i></i><span>${esc(stageLabel(s))}</span></div>`).join('')}</div>`}
+  ${!c&&!done&&o.status==='Out for delivery'?`<div class="livemap" data-ref="${esc(o.ref)}" hidden></div>`:''}
   <div class="cols"><div><h4>Delivery</h4>${o.trackNo?`<div class="ln"><span>${esc(o.courier||'Courier')}</span><b>${esc(o.trackNo)}</b></div>`:'<div class="pnote">Tracking details appear here once your order ships.</div>'}${url?`<p style="margin:8px 0 0"><a href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700">Track with the courier ↗</a></p>`:''}<div class="pnote" style="margin-top:8px">${esc([o.addr,o.city].filter(Boolean).join(', '))}</div>
   <h4 style="margin-top:14px">Items</h4>${(o.items||[]).map(i=>`<div class="ln"><span>${+i.q} × ${esc(i.n)}${i.v?' ('+esc(i.v)+')':''}</span><span>${i.p!=null?money((+i.p||0)*(+i.q||0)):''}</span></div>`).join('')}${o.type==='preorder'?`<div class="ln"><span>Deposit</span><b>${money(o.deposit)}</b></div><div class="ln"><span>Balance on arrival</span><b>${money(o.balance)}</b></div>`:''}<div class="ln"><span>Payment</span><span>${o.pay?esc(o.pay)+' · ':''}${o.paid?'paid':o.pay==='Pay on delivery'?'pay '+money(o.type==='preorder'?(o.balance||o.total):o.total)+' when it arrives':'awaiting payment'}</span></div></div>
   <div><h4>Updates</h4><div class="ev">${ev.length?ev.map(e=>`<div><b>${esc(stageLabel(e.stage))}</b> <small>${new Date(e.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small>${e.note?`<div>${esc(e.note)}</div>`:''}</div>`).join(''):'<div class="pnote">We’ve received your order and will confirm it shortly.</div>'}</div></div></div></article>`;
@@ -838,7 +840,7 @@ function orderHtml(o,pub){
 function renderMine(){
  if(view!=='orders')return;
  const el=$('myList');
- if(!db||!uid){el.innerHTML='<div class="empty">Sign in to Claude to use your account. Checked out as a guest? <a href="#track" style="color:var(--acc2);font-weight:700">Track your order with its code</a>.</div>';return}
+ if(!db||!uid||window.H28_signedIn===false){el.innerHTML='<div class="empty">Sign in or create an account above to see your orders on any device. Checked out as a guest? <a href="#track" style="color:var(--acc2);font-weight:700">Track your order with its code</a>.</div>';return}
  if(!mineLoaded){el.innerHTML='<div class="empty">Loading your orders…</div>';return}
  const list=mine.filter(o=>!o.guest);
  if(!list.length){el.innerHTML=`<div class="empty">No orders in your account yet.${mine.length?' Guest orders are not shown here: <a href="#track" style="color:var(--acc2);font-weight:700">track them with their code</a>.':''}<br><br><a class="btn pop" href="#shop">Start shopping</a></div>`;return}
@@ -848,7 +850,7 @@ function renderMine(){
 let prof={},profLoaded=false,myName='';
 function renderAcc(){
  $('accHello').textContent=myName?`Hello, ${myName.split(' ')[0]}`:'My account';
- $('accSub').textContent=uid?'Your orders, live tracking and saved delivery details, all in one place.':'Sign in to Claude to use your account, or check out as a guest and track with a code.';
+ $('accSub').textContent=uid?'Your orders, live tracking and saved delivery details, all in one place.':'Sign in or create an account to see your orders on any device.';
 }
 function fillProf(){
  if(!$('pfName'))return;const f=document.activeElement;if(f&&$('profForm').contains(f))return;
@@ -870,8 +872,8 @@ async function saveOrder(order){
  return true;
 }
 function modeBlock(){
- const can=!!(db&&uid);
- return `<div class="mode"><label class="pm ${can?'':'off'}"><input type="radio" name="mode" value="acct" ${can?'checked':'disabled'}><span><b>Use my account</b><small>${can?'Your details fill in for you and the order shows in My account.':'Sign in to Claude to use an account.'}</small></span></label><label class="pm"><input type="radio" name="mode" value="guest" ${can?'':'checked'}><span><b>Check out as guest</b><small>Nothing is saved to an account. You get a tracking code.</small></span></label></div>`;
+ const can=!!(db&&uid&&window.H28_signedIn!==false);
+ return `<div class="mode"><label class="pm ${can?'':'off'}"><input type="radio" name="mode" value="acct" ${can?'checked':'disabled'}><span><b>Use my account</b><small>${can?'Your details fill in for you and the order shows in My account.':'Sign in or create an account on the My account page to use one.'}</small></span></label><label class="pm"><input type="radio" name="mode" value="guest" ${can?'':'checked'}><span><b>Check out as guest</b><small>Nothing is saved to an account. You get a tracking code.</small></span></label></div>`;
 }
 function wireMode(form,ids,rememberId){
  const apply=()=>{const m=(form.querySelector('[name=mode]:checked')||{}).value;$(rememberId).parentElement.style.display=m==='acct'?'flex':'none';if(m==='acct'&&prof){const map={name:ids[0],email:ids[1],phone:ids[2],city:ids[3],addr:ids[4]};for(const k in map){const el=$(map[k]);if(el&&!el.value&&prof[k])el.value=prof[k]}}};

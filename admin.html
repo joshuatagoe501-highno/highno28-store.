@@ -637,6 +637,7 @@ function orderCard(o){
     <div class="r2"><label>Update stage<select name="stage">${stg.map(s=>`<option ${s===(next||o.status)?'selected':''}>${esc(s)}</option>`).join('')}</select></label><label>Note for the customer<input name="note" placeholder="e.g. Left our Accra warehouse"></label></div>
     <button class="btn pri" type="submit">Save tracking update</button>
    </form>`}
+   ${!cancelled&&window.H28_live&&o.status!=='Delivered'?`<div class="livebox" data-live="${esc(o.ref)}"></div>`:''}
    ${url?`<p style="margin:10px 0 0"><a href="${esc(url)}" target="_blank" rel="noopener">Open courier tracking page ↗</a></p>`:''}
    <h4 style="margin-top:18px">History</h4>
    <div class="hist">${ev.length?ev.map(e=>`<div><b>${esc(e.stage)}</b><span class="muted"> · ${new Date(e.at).toLocaleString()}</span>${e.note?`<div>${esc(e.note)}</div>`:''}</div>`).join(''):`<div class="muted">Placed ${new Date(o.at).toLocaleString()}. No updates yet.</div>`}</div>
