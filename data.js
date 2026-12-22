@@ -300,14 +300,41 @@
   .ab .go:disabled{opacity:.6}.ab .lnk{background:none;border:0;color:#5b4bd6;font-weight:700;cursor:pointer;padding:4px 0;justify-self:start}
   .ab .msg{min-height:20px;font-size:14px;color:#5b6b85}.ab .msg.err{color:#c2304f}
   .ab .code{letter-spacing:.5em;text-align:center;font-size:22px;font-weight:800}
+  .ab .pw{position:relative;display:block}.ab .pw input{width:100%;padding-right:52px}
+  .ab .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:#5b6b85;cursor:pointer}
+  .ab .eye:hover{background:#eef1f6;color:#0b1730}.ab .eye svg{width:22px;height:22px}
+  .ab .pwhint{font-size:12.5px;font-weight:500;color:#5b6b85}.ab .pwhint.bad{color:#c2304f}.ab .pwhint.good{color:#139a8a}
   .abar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card,#fff);border:1px solid var(--line,#e3e8f0);border-radius:16px;padding:12px 16px}
   .abar b{font-weight:800}.abar button{border:1px solid var(--line,#d5dbe6);background:none;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;color:inherit}`;
+  const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  const pwField = (id, label, ac) => `<label>${label}<span class="pw"><input id="${id}" type="password" minlength="8" autocomplete="${ac}" required><button type="button" class="eye" data-eye="${id}" aria-label="Show password" aria-pressed="false">${EYE}</button></span></label>`;
+  function wirePw(root) {
+    root.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => {
+      const inp = document.getElementById(b.dataset.eye), show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password'; b.innerHTML = show ? EYE_OFF : EYE;
+      b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); b.setAttribute('aria-pressed', String(show));
+      inp.focus({ preventScroll: true });
+    });
+    const a = root.querySelector('[data-pw1]'), c = root.querySelector('[data-pw2]'), h = root.querySelector('.pwhint[data-match]');
+    if (a && c && h) {
+      const upd = () => {
+        if (!c.value) { h.textContent = 'At least 8 characters.'; h.className = 'pwhint'; c.setCustomValidity(''); return; }
+        const ok = a.value === c.value;
+        h.textContent = ok ? '✓ Passwords match' : 'Passwords don’t match yet'; h.className = 'pwhint ' + (ok ? 'good' : 'bad');
+        c.setCustomValidity(ok ? '' : 'Passwords don’t match');
+      };
+      a.addEventListener('input', upd); c.addEventListener('input', upd); upd();
+    }
+  }
+  const pwPair = (id1, id2, label1) => pwField(id1, label1, 'new-password').replace('<input ', '<input data-pw1 ') + pwField(id2, 'Confirm password', 'new-password').replace('<input ', '<input data-pw2 ') + '<span class="pwhint" data-match>At least 8 characters.</span>';
   let authMode = 'in', authBy = 'email', pending = null; // pending: {kind:'signup'|'login', email|phone}
   function renderAuth() {
     const box = document.getElementById('authBox'); if (!box) return;
     if (!document.getElementById('authCss')) { const st = document.createElement('style'); st.id = 'authCss'; st.textContent = AUTH_CSS; document.head.appendChild(st); }
     if (customer && /[?&]reset=1/.test(location.search)) {
-      box.innerHTML = `<div class="ab"><h3>Choose a new password</h3><form id="abNew"><label>New password<input id="abNP" type="password" minlength="8" autocomplete="new-password" required></label><button class="go" type="submit">Save new password</button><div class="msg" id="abMsg"></div></form></div>`;
+      box.innerHTML = `<div class="ab"><h3>Choose a new password</h3><form id="abNew">${pwPair('abNP', 'abNP2', 'New password')}<button class="go" type="submit">Save new password</button><div class="msg" id="abMsg"></div></form></div>`;
+      wirePw(box);
       document.getElementById('abNew').onsubmit = async e => {
         e.preventDefault(); const msg = document.getElementById('abMsg');
         const { error } = await sb.auth.updateUser({ password: document.getElementById('abNP').value });
@@ -326,11 +353,12 @@
       const who = pending.email || pending.phone;
       box.innerHTML = `<div class="ab"><h3>${pending.email ? 'Check your email' : 'Enter your code'}</h3><p>${pending.email ? `We sent an email to <b>${escH(who)}</b>. Tap the link in it, or enter the code from it below. Check your spam folder too.` : `We sent a 6-digit code to <b>${escH(who)}</b>. It can take a minute to arrive.`}</p>
         <form id="abCode"><label>Code<input id="abOtp" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
-        ${pending.kind === 'reset' ? '<label>New password<input id="abNewPass" type="password" minlength="8" autocomplete="new-password" required></label>' : ''}
+        ${pending.kind === 'reset' ? pwPair('abNewPass', 'abNewPass2', 'New password') : ''}
         <button class="go" type="submit">${pending.kind === 'reset' ? 'Set new password' : 'Confirm'}</button>
         <div class="msg" id="abMsg" aria-live="polite"></div>
         <div style="display:flex;gap:16px;flex-wrap:wrap"><button type="button" class="lnk" id="abResend">Send a new code</button><button type="button" class="lnk" id="abBack">Use a different email or phone</button></div></form></div>`;
       const msg = document.getElementById('abMsg');
+      wirePw(box);
       document.getElementById('abBack').onclick = () => { pending = null; renderAuth(); };
       document.getElementById('abResend').onclick = async () => {
         msg.className = 'msg'; msg.textContent = 'Sending…';
@@ -361,7 +389,7 @@
       <form id="abForm">
         ${isUp ? '<label>Full name<input id="abName" autocomplete="name" required></label>' : ''}
         ${authBy === 'email' ? '<label>Email<input id="abId" type="email" autocomplete="email" required></label>' : '<label>Phone number<input id="abId" type="tel" autocomplete="tel" placeholder="024 123 4567" required></label>'}
-        ${isReset ? '' : `<label>Password<input id="abPass" type="password" minlength="8" autocomplete="${isUp ? 'new-password' : 'current-password'}" required></label>`}
+        ${isReset ? '' : isUp ? pwPair('abPass', 'abPass2', 'Password') : pwField('abPass', 'Password', 'current-password')}
         <button class="go" type="submit">${isReset ? 'Send me a code' : isUp ? 'Create account' : 'Sign in'}</button>
         <div class="msg" id="abMsg" aria-live="polite"></div>
         ${isReset ? '<button type="button" class="lnk" data-m="in">Back to sign in</button>' : isUp ? '<p style="font-size:13px">We send a code to confirm it’s you.</p>' : '<button type="button" class="lnk" data-m="reset">Forgot your password?</button>'}
@@ -369,8 +397,11 @@
     box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { authMode = b.dataset.m; renderAuth(); });
     box.querySelectorAll('[data-by]').forEach(b => b.onclick = () => { authBy = b.dataset.by; renderAuth(); });
     const msg = document.getElementById('abMsg');
+    wirePw(box);
     document.getElementById('abForm').onsubmit = async e => {
       e.preventDefault();
+      const p2 = document.getElementById('abPass2');
+      if (p2 && p2.value !== document.getElementById('abPass').value) { msg.className = 'msg err'; msg.textContent = 'The two passwords don’t match.'; p2.focus(); return; }
       const raw = document.getElementById('abId').value.trim();
       const idObj = authBy === 'email' ? { email: raw.toLowerCase() } : { phone: normPhone(raw) };
       if (authBy === 'phone' && !/^\+\d{9,15}$/.test(idObj.phone)) { msg.className = 'msg err'; msg.textContent = 'Enter a valid phone number, e.g. 024 123 4567.'; return; }
