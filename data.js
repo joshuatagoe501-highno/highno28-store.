@@ -18,6 +18,14 @@
   }
 
   const clone = x => (x == null ? x : JSON.parse(JSON.stringify(x)));
+  // last products and settings this browser loaded, shown at once while fresh data arrives
+  try {
+    const pc = JSON.parse(localStorage.getItem('h28-pc') || 'null');
+    window.__H28_P0 = Array.isArray(pc) ? pc : [];
+    const sc = JSON.parse(localStorage.getItem('h28-sc') || 'null');
+    if (sc && typeof sc === 'object') window.__H28_S0 = sc;
+  } catch (e) { window.__H28_P0 = []; }
+  const saveCache = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const fail = e => { const m = (e && (e.message || e.error_description)) || 'Something went wrong'; const err = new Error(m); err.code = e && e.code; return err; };
   const docSnap = (id, data) => ({ exists: data != null, id, data: () => clone(data), metadata: { fromCache: false } });
   const colSnap = rows => ({ empty: !rows.length, docs: rows.map(r => ({ id: r.id, exists: true, data: () => clone(r.data) })), metadata: { fromCache: false } });
@@ -36,7 +44,7 @@
     const [col, id, ...rest] = path.split('/');
     if (col === 'settings') {
       const { data, error } = await sb.from('settings').select('data').eq('id', id).maybeSingle();
-      if (error) throw fail(error); return data ? data.data : null;
+      if (error) throw fail(error); if (data && id === 'store' && !isAdminPage) saveCache('h28-sc', data.data); return data ? data.data : null;
     }
     if (col === 'products') {
       const { data, error } = await sb.from('products').select('data').eq('id', id).maybeSingle();
@@ -59,7 +67,9 @@
   async function readCol(col) {
     if (col === 'products') {
       const { data, error } = await sb.from('products').select('id,data');
-      if (error) throw fail(error); return data.map(r => ({ id: r.id, data: r.data }));
+      if (error) throw fail(error);
+      if (!isAdminPage) saveCache('h28-pc', data.map(r => ({ id: r.id, ...r.data })).filter(p => p.active !== false && p.n).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)));
+      return data.map(r => ({ id: r.id, data: r.data }));
     }
     if (col === 'orders') {
       const { data, error } = await sb.from('order_docs').select('uid,data');

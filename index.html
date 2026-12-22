@@ -576,7 +576,7 @@ let P=[
  {id:'p16',pre:true,n:'Velvet lounge chair',c:'Home',k:'chair',col:'#d23a7e',bg:'#ddf3ff',p:8900,o:10700,r:4.6,d:'A deep velvet lounge chair on solid oak legs, built for long evenings.',f:['Performance velvet','Solid oak legs','Ships assembled']},
  {id:'p17',n:'Signature eau de parfum',c:'Home',k:'perfume',col:'#e9c7b8',bg:'#ffe0ee',p:1600,r:4.8,d:'Highno28’s signature scent: bergamot, rose and warm sandalwood.',f:['100 ml','Long-lasting','Refillable bottle'],sz:['50 ml','100 ml']},
  {id:'p18',n:'Porcelain coffee set',c:'Home',k:'mug',col:'#f5f7fa',bg:'#d6f5ea',p:1450,r:4.5,d:'Four fine porcelain cups and saucers with a hand-painted gold rim.',f:['Set of 4','Fine porcelain','Hand wash recommended']}
-];
+];if(window.__H28_P0)P=window.__H28_P0;
 const $=i=>document.getElementById(i);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -586,7 +586,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cart=load('h28cart',[]).filter(l=>P.some(p=>p.id===l.id)),wish=load('h28wish',[]),cat='All',q='',sort='feat',showWish=false;
 const DEF={kicker:'The winter collection is here',h1:['Fine things','for every part','of your life'],sub:'Tailored fashion, refined electronics and objects for the home, chosen with care and delivered across Ghana.',marquee:['Free delivery across Ghana over GH₵ 1,500','New winter collection','30-day returns','Curated fashion, tech and home','Secure checkout','Members get early access'],noticeOn:false,notice:'',closed:false,closedMsg:'',spot:'p5',free:1500,fee:50,pay:{momo:true,card:true,crypto:true,alipay:true,cod:false,bank:false},preOn:true,preMonths:3,preDeposit:30,preIntro:'',welcomeOn:true,welcomeVid:'',phone:'',email:'',addr:'',foot:'Highno28 Enterprise: fashion, electronics and home, in one refined store.',cats:[{n:'Fashion',s:'Coats, bags, shoes and accessories'},{n:'Electronics',s:'Sound, smart devices and cameras'},{n:'Home & lifestyle',s:'Lighting, scent and living'}]};
-let S=DEF,db=null,uid=null;
+let S=window.__H28_S0?{...DEF,...window.__H28_S0,pay:{...DEF.pay,...(window.__H28_S0.pay||{})},h1:(window.__H28_S0.h1&&window.__H28_S0.h1.some(Boolean))?window.__H28_S0.h1:DEF.h1}:DEF,db=null,uid=null;
 const CI={Fashion:0,Electronics:1,Home:2};
 const PAYS=[
  {k:'momo',n:'Mobile Money',b:'MoMo',bg:'#ffcc00',fg:'#0b1730',s:'MTN MoMo, Telecel Cash or AirtelTigo Money'},
@@ -667,14 +667,14 @@ function renderGrid(){
  let list=P.filter(p=>(showWish?wish.includes(p.id):(cat==='All'||p.c===cat))&&(!q||(p.n+' '+p.c+' '+p.d).toLowerCase().includes(q)));
  if(sort==='low')list.sort((a,b)=>a.p-b.p);if(sort==='high')list.sort((a,b)=>b.p-a.p);if(sort==='rate')list.sort((a,b)=>b.r-a.r);
  $('shopTitle').textContent=showWish?'Your wishlist':lbl(cat);
- $('shopSub').textContent=(q?`Results for “${q}” · `:'')+list.length+(list.length===1?' item':' items');
+ $('shopSub').textContent=(q?`Results for “${q}” · `:'')+(P.length?list.length+(list.length===1?' item':' items'):'');
  $('grid').innerHTML=list.length?list.map((p,i)=>`<article class="p tilt rv" style="transition-delay:${(i%4)*.07}s">
   <div style="position:relative"><span class="shine"></span><button class="art" data-open="${esc(p.id)}" aria-label="View ${esc(p.n)}">${pic(p)}</button>
   <div class="tags">${preOK(p)?'<span class="tag t-Pre">Pre-order</span>':''}${soldOut(p)?'<span class="tag" style="background:#8a94a6">Sold out</span>':''}${p.t?`<span class="tag t-${esc(p.t)}">${esc(p.t)}</span>`:''}${p.o?`<span class="tag sale">Save ${Math.round((1-p.p/p.o)*100)}%</span>`:''}</div>
   <button class="heart ${wish.includes(p.id)?'on':''}" data-wishid="${esc(p.id)}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
   ${p.vid?'<span class="vidtag">▶ Video</span>':(p.gal||[]).length?`<span class="vidtag">${(p.gal||[]).length+1} photos</span>`:''}<button class="quick" data-open="${esc(p.id)}">Quick view</button></div>
   <div class="info"><span class="cat-l">${lbl(p.c)}</span><h3>${esc(p.n)}</h3><span class="stars" aria-label="${p.r} out of 5">${stars(p.r)} <span style="color:var(--soft)">${p.r}</span></span>
-  <div class="row"><span class="price">${hasVars(p)?'<small style="font-weight:600;color:var(--soft);font-size:13px">From </small>':''}${money(p.p)}${p.o?`<s>${money(p.o)}</s>`:''}</span>${soldOut(p)&&preOK(p)?`<button class="add pre" data-preid="${esc(p.id)}">Pre-order</button>`:soldOut(p)?'<button class="add soldout" disabled>Sold out</button>':`<button class="add" data-add="${esc(p.id)}">Add to bag</button>`}</div></div></article>`).join(''):`<div class="empty">${showWish?'Your wishlist is empty. Tap the heart on any product to save it.':'No products match your search.'}</div>`;
+  <div class="row"><span class="price">${hasVars(p)?'<small style="font-weight:600;color:var(--soft);font-size:13px">From </small>':''}${money(p.p)}${p.o?`<s>${money(p.o)}</s>`:''}</span>${soldOut(p)&&preOK(p)?`<button class="add pre" data-preid="${esc(p.id)}">Pre-order</button>`:soldOut(p)?'<button class="add soldout" disabled>Sold out</button>':`<button class="add" data-add="${esc(p.id)}">Add to bag</button>`}</div></div></article>`).join(''):`<div class="empty">${showWish?'Your wishlist is empty. Tap the heart on any product to save it.':(P.length?'No products match your search.':'Loading products…')}</div>`;
  watchRv();
 }
 function totals(){cart=cart.filter(l=>byId(l.id));const sub=cart.reduce((s,l)=>s+linePrice(l)*l.q,0);const ship=sub===0||sub>=S.free?0:S.fee;return{sub,ship,tot:sub+ship,n:cart.reduce((s,l)=>s+l.q,0)}}
