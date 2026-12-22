@@ -300,6 +300,7 @@
   .ab .go:disabled{opacity:.6}.ab .lnk{background:none;border:0;color:#5b4bd6;font-weight:700;cursor:pointer;padding:4px 0;justify-self:start}
   .ab .msg{min-height:20px;font-size:14px;color:#5b6b85}.ab .msg.err{color:#c2304f}
   .ab .code{letter-spacing:.5em;text-align:center;font-size:22px;font-weight:800}
+  .ab .nm2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ab .nm2 input{min-width:0;width:100%}
   .ab .pw{position:relative;display:block}.ab .pw input{width:100%;padding-right:52px}
   .ab .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:#5b6b85;cursor:pointer}
   .ab .eye:hover{background:#eef1f6;color:#0b1730}.ab .eye svg{width:22px;height:22px}
@@ -387,7 +388,7 @@
       ${isReset ? '' : `<div class="seg" role="tablist"><button type="button" data-m="in" class="${!isUp ? 'on' : ''}">Sign in</button><button type="button" data-m="up" class="${isUp ? 'on' : ''}">Create account</button></div>`}
       <div class="seg" style="margin-top:8px"><button type="button" data-by="email" class="${authBy === 'email' ? 'on' : ''}">Email</button><button type="button" data-by="phone" class="${authBy === 'phone' ? 'on' : ''}">Phone</button></div>
       <form id="abForm">
-        ${isUp ? '<label>Full name<input id="abName" autocomplete="name" required></label>' : ''}
+        ${isUp ? '<div class="nm2"><label>First name<input id="abFirst" autocomplete="given-name" required></label><label>Last name<input id="abLast" autocomplete="family-name" required></label></div>' : ''}
         ${authBy === 'email' ? '<label>Email<input id="abId" type="email" autocomplete="email" required></label>' : '<label>Phone number<input id="abId" type="tel" autocomplete="tel" placeholder="024 123 4567" required></label>'}
         ${isReset ? '' : isUp ? pwPair('abPass', 'abPass2', 'Password') : pwField('abPass', 'Password', 'current-password')}
         <button class="go" type="submit">${isReset ? 'Send me a code' : isUp ? 'Create account' : 'Sign in'}</button>
@@ -419,8 +420,9 @@
         }
         const password = document.getElementById('abPass').value;
         if (isUp) {
-          const name = document.getElementById('abName').value.trim();
-          const { data, error } = await sb.auth.signUp({ ...idObj, password, options: { data: { name }, emailRedirectTo: location.origin + '/?welcome=1' } });
+          const first = document.getElementById('abFirst').value.trim(), last = document.getElementById('abLast').value.trim();
+          const name = (first + ' ' + last).trim();
+          const { data, error } = await sb.auth.signUp({ ...idObj, password, options: { data: { name, first_name: first, last_name: last }, emailRedirectTo: location.origin + '/?welcome=1' } });
           if (error) throw error;
           if (data.session) { location.hash = '#account'; location.reload(); return; }
           if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('already registered');
