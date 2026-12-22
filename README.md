@@ -1,8 +1,8 @@
-# Highno28 Enterprise store (preview)
+# Highno28 Enterprise store
 
-Static preview of the Highno28 Enterprise online store, deployed on Vercel.
+The Highno28 Enterprise online store, deployed on Vercel.
 
-- `index.html` — the store
-- `data.js` — products and store settings (exported 21 December 2026) plus a preview data layer. Orders, tracking and saved details are stored only in the shopper's own browser.
-- `media/` — product photos, adverts and the welcome video
-- `admin.html` — placeholder; the admin runs in Claude until the store has a real database and sign-in.
+- `index.html`: the store
+- `admin.html`: the store admin (sign in with an admin account)
+- `data.js`: connects both pages to the Highno28 Supabase database. Orders go through server functions that check prices and totals.
+- `media/`: product photos, adverts and the welcome video. Photos uploaded in the admin are kept in Supabase Storage.

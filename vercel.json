@@ -246,6 +246,10 @@
    "destination": "/media/f5d66aa9d2b25457e921ada71a260653.jpg"
   },
   {
+   "source": "/_blob/:f(sb-.*)",
+   "destination": "https://mqsrmfosyldslumlmwey.supabase.co/storage/v1/object/public/media/:f"
+  },
+  {
    "source": "/admin",
    "destination": "/admin.html"
   }

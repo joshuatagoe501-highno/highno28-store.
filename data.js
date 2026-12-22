@@ -1,22 +1,243 @@
-window.H28_DATA={"products": {"compressed-mattress": {"active": true, "bg": "#e6edf7", "c": "Home", "col": "#dfe6f0", "d": "A comfortable foam mattress that arrives compressed and rolled in a box, so it is easy to carry and set up. Choose your size and thickness.", "f": ["Arrives compressed and rolled in a box", "Easy to carry and set up", "Double, Queen and King sizes", "8 or 10 inches thick"], "gal": ["18647dbd39c6af8de2b298a33b550b10"], "img": "bd84b42b5196fc851a864723a2bfddfc", "k": "mug", "n": "Compressed Foam Mattress", "order": -5, "p": 1600, "r": 4.8, "sz": [], "t": "New", "va": "Size", "vars": [{"a": "Double", "an": "150 × 200 cm", "b": "8 inches", "p": 1600}, {"a": "Double", "an": "150 × 200 cm", "b": "10 inches", "p": 1800}, {"a": "Queen", "an": "180 × 200 cm", "b": "8 inches", "p": 2300}, {"a": "Queen", "an": "180 × 200 cm", "b": "10 inches", "p": 2600}, {"a": "King", "an": "200 × 220 cm", "b": "8 inches", "p": 3700}, {"a": "King", "an": "200 × 220 cm", "b": "10 inches", "p": 4000}], "vb": "Thickness", "vid": "b78e71875fd8c3196c66031e336f5079"}, "pro-blender": {"active": true, "bg": "#e6edf7", "c": "Home", "col": "#222831", "d": "A powerful countertop blender with a clear noise-reduction cover, five one-touch timer settings and a pulse button. Great for smoothies, juices and crushed ice.", "f": ["Noise-reduction cover", "5 one-touch timer settings", "Pulse button", "Large measured jug"], "gal": ["29515c65ad8b3b1e8c89b3f1b7bc3baa"], "img": "1f0a810c3fadfafbecbf16c0a4c183c1", "k": "mug", "n": "Professional Blender with Quiet Cover", "order": -4, "p": 1200, "r": 4.7, "sz": [], "t": "New", "vid": "02c23f2f6dcf051dfac93ab276c75b9c"}, "midea-microwave": {"active": true, "bg": "#e6edf7", "c": "Home", "col": "#b3132b", "d": "A 20 litre Midea microwave that also grills and bakes, with a digital display, quick-start buttons and a timer.", "f": ["20 litre capacity", "Microwave, grill and bake", "Digital display and timer", "Quick-start buttons"], "gal": [], "img": "e3faac5a60c40328d4414fea8a47b7c9", "k": "mug", "n": "MIDEA 20 L Microwave with Grill", "order": -3, "p": 1522, "r": 4.7, "sz": [], "t": "New", "vid": "cfd1e71f303184b145faa57236efb881"}, "haier-washer": {"active": true, "bg": "#e6edf7", "c": "Home", "col": "#3a3d44", "d": "A 10 kg front-load washing machine that washes and dries in one, with a heating option and smart digital controls.", "f": ["10 kg capacity", "Front load", "Wash and dry in one machine", "Heating option", "Smart digital controls"], "gal": [], "img": "197003d0a3a76bc76fa3bf166d4bf8af", "k": "mug", "n": "HAIER Smart Washer & Dryer 10 kg", "order": -2, "p": 8500, "r": 4.8, "sz": [], "t": "New", "vid": "be09fb7ddee9a7686707f72cb602a826"}, "homa-fridge": {"active": true, "bg": "#e6edf7", "c": "Home", "col": "#6b7280", "d": "A spacious French-door fridge with four doors, a touch control panel on the front and a sleek steel-grey finish.", "f": ["Four-door French-door design", "Touch control panel", "Freezer drawers below"], "gal": ["c4a00b4319e4c61090a1c9cf12186b15"], "img": "2a03ad04d2a9bbcf2838dc1415352b96", "k": "mug", "n": "HOMA Smart 4-Door Fridge", "order": -1, "p": 12500, "r": 4.8, "sz": [], "t": "New", "vid": "838ef4b584126ea66964f79cfb8d5e00"}, "executive-leather-jacket": {"active": true, "bg": "#eef1f6", "c": "Fashion", "col": "#333", "d": "A smart executive leather jacket with a warm plush lining and a detachable plush collar, a zip front and a zipped chest pocket.", "f": ["Detachable plush collar", "Warm plush lining", "Zip front and zipped chest pocket", "Black or dark brown"], "gal": ["d893bdab9316881c081f270bbc63f952", "cfe12822ae7833b2427124d24bcb8f70"], "img": "ac69916bd8ed8cacc7c8b84ef2ba3578", "k": "coat", "n": "Executive Leather Jacket", "order": 0, "p": 750, "r": 4.8, "sz": [], "t": "New", "va": "Colour", "vars": [{"a": "Black", "an": "", "b": "", "img": "ac69916bd8ed8cacc7c8b84ef2ba3578", "p": 750}, {"a": "Dark brown", "an": "", "b": "", "img": "d893bdab9316881c081f270bbc63f952", "p": 750}], "vb": "", "vid": "bb62db41045bda7b2b46f214ea2dcbe2", "vid2": "48777287b0f30f3ded2c9da564333ccb", "vid2l": "On model"}, "office-laptop-bag": {"active": true, "bg": "#eef1f6", "c": "Fashion", "col": "#333", "d": "A premium office bag with room for your laptop and files, two carry handles, a detachable shoulder strap, a zipped back pocket and silver-finish hardware.", "f": ["Room for laptop and files", "Two carry handles", "Detachable shoulder strap", "Zipped back pocket", "Navy or black"], "gal": ["1172abd01b696b573754df5c4786ea99", "d1f98506e6d4fc08fc4a1ddf2cb5f82f", "e59ef7725004fdca0110605dbfbaf246"], "img": "65be21036c4bb28e8f6c0ba18cfbd72f", "k": "bag", "n": "Premium Laptop & Files Office Bag", "order": 1, "p": 250, "r": 4.8, "sz": [], "t": "New", "va": "Colour", "vars": [{"a": "Navy", "an": "", "b": "", "img": "65be21036c4bb28e8f6c0ba18cfbd72f", "p": 250}, {"a": "Black", "an": "", "b": "", "img": "1172abd01b696b573754df5c4786ea99", "p": 250}], "vb": "", "vid": "351e53c20f877cd539ad09fc399e9c3d"}, "paulo-pedro-shoe": {"active": true, "bg": "#eef1f6", "c": "Fashion", "col": "#333", "d": "A premium Paulo Pedro executive ankle shoe in suede and polished leather, with a side zip for easy wear and a buckle strap detail. Sizes 38 to 44.", "f": ["Suede and polished leather", "Side zip for easy wear", "Buckle strap detail", "Sizes 38 to 44", "Brown or black"], "gal": ["9d1ab52b1ed3b0283fdf8dde1e15e1ce", "d7f2d3bd549dc8263c1d4579776a06d2", "8297ea2c003323cce8dd31738cb1f4f8", "caf035c4e792d815b591e66a66caae0f"], "img": "3927a307c45939c6d7ce8370dd534502", "k": "shoe", "n": "Paulo Pedro Suede & Leather Executive Shoe", "order": 2, "p": 700, "r": 4.8, "sz": [], "t": "New", "va": "Colour", "vars": [{"a": "Brown", "an": "", "b": "38", "img": "3927a307c45939c6d7ce8370dd534502", "p": 700}, {"a": "Brown", "an": "", "b": "39", "img": "3927a307c45939c6d7ce8370dd534502", "p": 700}, {"a": "Brown", "an": "", "b": "40", "img": "3927a307c45939c6d7ce8370dd534502", "p": 700}, {"a": "Brown", "an": "", "b": "41", "img": "3927a307c45939c6d7ce8370dd534502", "p": 700}, {"a": "Brown", "an": "", "b": "42", "img": "3927a307c45939c6d7ce8370dd534502", "p": 700}, {"a": "Brown", "an": "", "b": "43", "img": "3927a307c45939c6d7ce8370dd534502", "p": 700}, {"a": "Brown", "an": "", "b": "44", "img": "3927a307c45939c6d7ce8370dd534502", "p": 700}, {"a": "Black", "an": "", "b": "38", "img": "9d1ab52b1ed3b0283fdf8dde1e15e1ce", "p": 700}, {"a": "Black", "an": "", "b": "39", "img": "9d1ab52b1ed3b0283fdf8dde1e15e1ce", "p": 700}, {"a": "Black", "an": "", "b": "40", "img": "9d1ab52b1ed3b0283fdf8dde1e15e1ce", "p": 700}, {"a": "Black", "an": "", "b": "41", "img": "9d1ab52b1ed3b0283fdf8dde1e15e1ce", "p": 700}, {"a": "Black", "an": "", "b": "42", "img": "9d1ab52b1ed3b0283fdf8dde1e15e1ce", "p": 700}, {"a": "Black", "an": "", "b": "43", "img": "9d1ab52b1ed3b0283fdf8dde1e15e1ce", "p": 700}, {"a": "Black", "an": "", "b": "44", "img": "9d1ab52b1ed3b0283fdf8dde1e15e1ce", "p": 700}], "vb": "Size", "vid": "e1270320abb801875aaccb9f82d0d726"}, "smart-ai-glasses": {"active": true, "bg": "#eef1f6", "c": "Fashion", "col": "#333", "d": "Smart glasses with AI features in a classic square frame, supplied with a charging case.", "f": ["AI features built in", "Charging case included", "Classic square frame"], "gal": ["dbf8653d918e94de7ba2ff1806daa4ff", "6f64a6869295a6194ed0a33b3e5aa7c1"], "img": "1254ca5a9b006cdcdade0b6f0d5d15f1", "k": "glasses", "n": "Smart Glasses with AI Features", "order": 3, "p": 1900, "r": 4.8, "sz": [], "t": "New", "vid": "85ab2d10ed5a69fce796f29a4c664a5a"}, "olevs-watch": {"active": true, "bg": "#eef1f6", "c": "Fashion", "col": "#333", "d": "An OLEVS automatic watch with an open-heart dial, day and month sub-dials, a big date window, Roman numerals and a brown leather strap.", "f": ["Automatic movement", "Open-heart dial", "Day and month sub-dials", "Big date window", "Brown leather strap"], "gal": ["8f3713f0998e50d73b2ce5ada596f781"], "img": "a60a7765a2032611714eb5a2637baa03", "k": "watch", "n": "OLEVS Luxury Premium Watch", "order": 4, "p": 2500, "r": 4.8, "sz": [], "t": "New", "vid": "eb359853a62571ef79e88971f97605dd"}, "jbl-quantum-610": {"active": true, "bg": "#eef1f6", "c": "Electronics", "col": "#333", "d": "The JBL Quantum 610 gaming headset with 50 mm drivers, immersive 3D surround sound, adjustable RGB lighting and a boom microphone.", "f": ["50 mm drivers", "Immersive 3D surround sound", "Adjustable RGB lighting", "Boom microphone"], "gal": ["4746c4cd7f9bb72f08d678b25657dfc6"], "img": "f1dd54d358092d3618405e2ca4c821eb", "k": "headphones", "n": "JBL Quantum 610 Gaming Headset", "order": 6, "p": 1900, "r": 4.8, "sz": [], "t": "New", "vid": "f0497794188adff89c6f22044a8ddef1"}, "p8": {"active": true, "bg": "#dce6ff", "c": "Electronics", "col": "#3a3346", "d": "6.5\" OLED display, triple camera system and an all-day battery in a ceramic body.", "f": ["6.5\" 120 Hz OLED", "256 GB storage", "Triple 50 MP camera"], "k": "phone", "n": "Aria smartphone Pro", "order": 7, "p": 12000, "pre": true, "r": 4.7, "stock": 12, "sz": ["128 GB", "256 GB", "512 GB"], "t": "New"}, "p9": {"active": true, "bg": "#ffe6cc", "c": "Electronics", "col": "#cfc4ba", "d": "Room-filling 360° sound wrapped in acoustic fabric, with voice control.", "f": ["360° sound", "Wi-Fi and Bluetooth", "Multi-room ready"], "k": "speaker", "n": "Sculpted home speaker", "order": 8, "p": 3000, "r": 4.6, "stock": 12, "sz": []}, "invicta-watch": {"active": true, "bg": "#e6f0ff", "c": "Fashion", "col": "#1f4fa8", "d": "An Invicta diver-style watch with a deep blue sunburst dial, a teal and gold bezel, a date window and a two-tone silver and gold steel bracelet.", "f": ["Two-tone steel and gold bracelet", "Blue sunburst dial", "Teal and gold rotating bezel", "Date window", "Water resistant"], "gal": ["e1b9afa8704587c0c63a824a34f29c62"], "img": "70fbc40035a74b2c979582cdf2c1b7c0", "k": "watch", "n": "Invicta Premium Luxury Watch", "order": 9, "p": 8000, "r": 4.9, "sz": [], "t": "New", "vid": "722c9a22682be5e9ad3d3ab9b797f8af"}, "sony-fx3a": {"active": true, "bg": "#e8ebf0", "c": "Electronics", "col": "#2b2e33", "d": "Sony's Cinema Line ILME-FX3A: a compact full-frame cinema camera with an E-mount for interchangeable lenses and a flip-out touchscreen, made for filmmakers and content creators.", "f": ["Full-frame sensor", "Sony E-mount for interchangeable lenses", "Flip-out touchscreen", "Compact Cinema Line body", "Dedicated record button"], "gal": ["f5d66aa9d2b25457e921ada71a260653", "c35c4f00ef13b068706eabeee2bb8681", "412b15105349eacf38723fc3e0403ef4"], "img": "c92c4b7cacdd7bcf1658cdd8a61b2db7", "k": "camera", "n": "Sony ILME-FX3A Cinema Camera", "order": 10, "p": 60000, "pre": true, "r": 4.9, "sz": [], "t": "New", "vid": "dc0b7d9e07d9547275fc38592273df78"}, "p12": {"active": true, "bg": "#d6ebff", "c": "Electronics", "col": "#f4f1ec", "d": "Compact earbuds with spatial audio and a wireless charging case.", "f": ["Spatial audio", "28 h with case", "Water resistant"], "k": "earbuds", "n": "True wireless earbuds", "o": 2650, "order": 11, "p": 2150, "r": 4.4, "stock": 12, "sz": []}, "p13": {"active": true, "bg": "#fff0c2", "c": "Home", "col": "#c49a5a", "d": "An arched floor lamp in brushed brass with a hand-blown opal shade.", "f": ["Brushed brass", "Dimmable", "Height 190 cm"], "k": "lamp", "n": "Brass arc floor lamp", "order": 12, "p": 4600, "r": 4.7, "stock": 12, "sz": []}, "p14": {"active": true, "bg": "#ffe2d3", "c": "Home", "col": "#a7826e", "d": "A tall stoneware vase with a matte glaze, made by hand in small batches.", "f": ["Stoneware", "Height 32 cm", "Each piece unique"], "k": "vase", "n": "Hand-thrown ceramic vase", "order": 13, "p": 940, "r": 4.8, "stock": 12, "sz": [], "t": "New"}, "balanno-candle": {"active": true, "bg": "#fff1d6", "c": "Home", "col": "#8a5a1e", "d": "A luxury fragrance candle in an amber glass jar, made with natural essential oil extracts for a pure, long-lasting scent.", "f": ["Natural essential oil extracts", "Pure, long-lasting fragrance", "Amber glass jar", "Net weight 150 g"], "gal": [], "img": "06427314671c6e5ad12d609ce3d9c9f4", "k": "candle", "n": "BALANNO Luxury Scented Candle", "order": 14, "p": 118, "r": 4.9, "sz": [], "t": "New", "vid": "45320e38d1c48523422d830140b33e49"}, "executive-lounge-chair": {"active": true, "bg": "#eef0e8", "c": "Home", "col": "#4a6034", "d": "A comfortable rocking lounge chair with a soft padded seat, a headrest pillow, a sleek black base and wooden rockers. Buy the chair on its own, or with a coffee table.", "f": ["Rocking lounge chair", "Soft padded seat and headrest pillow", "Black base on wooden rockers", "Green, cream or brown", "Chair only, or with a coffee table"], "gal": ["56f0ab38450d072d58b0f122bf92538e", "0573e13284095121443c9f17ef0fbfc8", "2ad719044440149fb68a2be978be6533"], "img": "60223919b0d69bca8baf7c845c76b53e", "k": "chair", "n": "Executive Lounge Chair", "order": 15, "p": 1900, "r": 4.8, "sz": [], "t": "New", "va": "Colour", "vars": [{"a": "Green", "an": "", "b": "Chair only", "img": "60223919b0d69bca8baf7c845c76b53e", "p": 1900}, {"a": "Green", "an": "", "b": "Chair + coffee table", "img": "60223919b0d69bca8baf7c845c76b53e", "p": 2300}, {"a": "Cream", "an": "", "b": "Chair only", "img": "56f0ab38450d072d58b0f122bf92538e", "p": 1900}, {"a": "Cream", "an": "", "b": "Chair + coffee table", "img": "56f0ab38450d072d58b0f122bf92538e", "p": 2300}, {"a": "Brown", "an": "", "b": "Chair only", "img": "0573e13284095121443c9f17ef0fbfc8", "p": 1900}, {"a": "Brown", "an": "", "b": "Chair + coffee table", "img": "0573e13284095121443c9f17ef0fbfc8", "p": 2300}], "vb": "Package", "vid": "26f8b9458540d9c1ca71783dba3ba567"}, "tobacco-vanilla": {"active": true, "bg": "#f3ece4", "c": "Home", "col": "#2a1a1a", "d": "Tobacco Vanilla eau de parfum by Frago World Paris, in a matte black bottle with a gold spray and wood-effect cap. Comes in a gift box.", "f": ["Eau de Parfum", "100 ml (3.4 fl oz) natural spray", "Wood-effect cap", "Comes in a gift box"], "gal": ["66f7531b0d95e6cdfe69792367b361ba"], "img": "768d4da322696110704836e05b377540", "k": "perfume", "n": "TOBACCO VANILLA Perfume – Frago World Paris", "order": 16, "p": 300, "r": 4.8, "sz": [], "t": "New", "vid": "a1fc357122b0ef57a0a9dd9c6b7e3d4f"}, "porcelain-teaset": {"active": true, "bg": "#eef1f6", "c": "Home", "col": "#9aa6b6", "d": "An elegant porcelain tea set with gold-finished details: a teapot, six cups on a gold cup rack, and a matching footed serving tray. Available in grey or green.", "f": ["Teapot and six cups", "Gold-finished cup rack", "Matching serving tray", "Grey or green"], "gal": ["a1d590dc1b11876f3ab8267f74c3ee51"], "img": "b9a32b14af234ed2e5ab4a7fd6da59d8", "k": "mug", "n": "Luxury Porcelain Tea Set", "order": 17, "p": 500, "r": 4.8, "sz": [], "t": "New", "va": "Colour", "vars": [{"a": "Grey", "an": "", "b": "", "img": "b9a32b14af234ed2e5ab4a7fd6da59d8", "p": 500}, {"a": "Green", "an": "", "b": "", "img": "a1d590dc1b11876f3ab8267f74c3ee51", "p": 500}], "vb": "", "vid": "25a3ecbb71a6c32e39708538baf99c2d"}}, "settings": {"store": {"addr": "", "cats": [{"n": "Fashion", "s": "Coats, bags, shoes and accessories"}, {"n": "Electronics", "s": "Sound, smart devices and cameras"}, {"n": "Home & lifestyle", "s": "Lighting, scent and living"}], "closed": false, "closedMsg": "", "email": "highno28enterprise@gmail.com", "fee": 50, "foot": "Highno28 Enterprise: fashion, electronics and home, in one refined store.", "free": 1500, "h1": ["Fine things", "for every part", "of your life"], "kicker": "The winter collection is here", "marquee": ["Free delivery across Ghana over GH₵ 1,500", "New winter collection", "30-day returns", "Curated fashion, tech and home", "Secure checkout", "Members get early access"], "notice": "Preview site: orders here are a demo and are saved only on this device. No payment is taken.", "noticeOn": true, "pay": {"alipay": true, "bank": true, "card": true, "cod": true, "crypto": true, "momo": true}, "phone": "+233540417944", "preDeposit": 30, "preIntro": "", "preMonths": 3, "preOn": true, "spot": "invicta-watch", "sub": "Tailored fashion, refined electronics and objects for the home, chosen with care and delivered across Ghana.", "welcomeOn": true, "welcomeVid": "6d967d5f0a1728a30386f241da9447b8"}}};
-// Preview data layer: stands in for Claude's database on this website.
-(()=>{
-const D=window.H28_DATA,S={};
-for(const c in D)for(const id in D[c])S[c+'/'+id]=D[c][id];
-const LK='h28-local-db';let loc={};try{loc=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
-Object.assign(S,loc);
-const RO=p=>p.startsWith('products/')||p.startsWith('settings/');
-const save=()=>{try{const o={};for(const p in S)if(!RO(p))o[p]=S[p];localStorage.setItem(LK,JSON.stringify(o))}catch(e){}};
-const L=[],cl=x=>x==null?x:JSON.parse(JSON.stringify(x));
-const sd=p=>({exists:p in S,id:p.split('/').pop(),data:()=>cl(S[p]),metadata:{fromCache:false}});
-const inC=(c,p)=>p.startsWith(c+'/')&&p.split('/').length===c.split('/').length+1;
-const sc=c=>{const docs=Object.keys(S).filter(p=>inC(c,p)).map(p=>({id:p.split('/').pop(),exists:true,data:()=>cl(S[p])}));return{empty:!docs.length,docs,metadata:{fromCache:false}}};
-const fire=()=>L.forEach(l=>setTimeout(()=>l.cb(l.c?sc(l.c):sd(l.d)),0));
-const w=(p,v)=>{if(RO(p))return Promise.reject({message:'read-only in preview'});v===null?delete S[p]:S[p]=cl(v);save();fire();return Promise.resolve()};
-const doc=p=>({get:async()=>sd(p),set:v=>w(p,v),update:v=>p in S?w(p,{...S[p],...v}):Promise.reject({message:'missing'}),delete:()=>w(p,null),
- onSnapshot:cb=>{const l={d:p,cb};L.push(l);setTimeout(()=>cb(sd(p)),0);return()=>L.splice(L.indexOf(l),1)}});
-const db={doc,collection:c=>({doc:id=>doc(c+'/'+id),onSnapshot:cb=>{const l={c,cb};L.push(l);setTimeout(()=>cb(sc(c)),0);return()=>L.splice(L.indexOf(l),1)}})};
-let uid;try{uid=localStorage.getItem('h28-uid');if(!uid){uid='web-'+crypto.randomUUID();localStorage.setItem('h28-uid',uid)}}catch(e){uid='web-guest'}
-const user={id:async()=>uid,me:async()=>null};
-window.claude={use:async n=>n==='db'?db:n==='user'?user:null};
+// Highno28 website data layer.
+// Connects the store and admin pages to the Highno28 Supabase database.
+// Customers: orders are placed through checked server functions (prices and totals are verified on the server).
+// Admin: signs in with email and password; only accounts on the admins list can manage the store.
+(() => {
+  const SB_URL = 'https://mqsrmfosyldslumlmwey.supabase.co';
+  const SB_KEY = 'sb_publishable_DsRlPcve42A3glrlEGbbHg_CLYBcFUI';
+  const isAdminPage = /admin/.test(location.pathname);
+  const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'h28-auth' } });
+
+  // ---- customer identity: a private id + key kept in this browser ----
+  const UID_RE = /^web-[0-9a-f-]{36}$/;
+  let uid = null, tok = null;
+  try { uid = localStorage.getItem('h28-uid'); tok = localStorage.getItem('h28-tok'); localStorage.removeItem('h28-local-db'); } catch (e) {}
+  if (!uid || !UID_RE.test(uid) || !tok) {
+    uid = 'web-' + crypto.randomUUID(); tok = crypto.randomUUID() + crypto.randomUUID();
+    try { localStorage.setItem('h28-uid', uid); localStorage.setItem('h28-tok', tok); } catch (e) {}
+  }
+
+  const clone = x => (x == null ? x : JSON.parse(JSON.stringify(x)));
+  const fail = e => { const m = (e && (e.message || e.error_description)) || 'Something went wrong'; const err = new Error(m); err.code = e && e.code; return err; };
+  const docSnap = (id, data) => ({ exists: data != null, id, data: () => clone(data), metadata: { fromCache: false } });
+  const colSnap = rows => ({ empty: !rows.length, docs: rows.map(r => ({ id: r.id, exists: true, data: () => clone(r.data) })), metadata: { fromCache: false } });
+
+  let myCache = null;
+  async function getMy(force) {
+    if (myCache && !force) return myCache;
+    const { data, error } = await sb.rpc('get_my', { p_uid: uid, p_token: tok });
+    if (error) throw fail(error);
+    myCache = data || { list: [] };
+    return myCache;
+  }
+
+  // ---- reads ----
+  async function readDoc(path) {
+    const [col, id, ...rest] = path.split('/');
+    if (col === 'settings') {
+      const { data, error } = await sb.from('settings').select('data').eq('id', id).maybeSingle();
+      if (error) throw fail(error); return data ? data.data : null;
+    }
+    if (col === 'products') {
+      const { data, error } = await sb.from('products').select('data').eq('id', id).maybeSingle();
+      if (error) throw fail(error); return data ? data.data : null;
+    }
+    if (col === 'track') {
+      const { data, error } = await sb.rpc('get_track', { p_ref: id });
+      if (error) throw fail(error); return data || null;
+    }
+    if (col === 'orders') {
+      if (id === uid) { const m = await getMy(true); return { list: m.list || [] }; }
+      const { data, error } = await sb.from('order_docs').select('data').eq('uid', id).maybeSingle();
+      if (error) throw fail(error); return data ? { list: data.data.list || [] } : null;
+    }
+    if (col === 'data' && id === 'users' && rest[0] === uid && rest[1] === 'profile') {
+      const m = await getMy(false); return m.profile || null;
+    }
+    return null;
+  }
+  async function readCol(col) {
+    if (col === 'products') {
+      const { data, error } = await sb.from('products').select('id,data');
+      if (error) throw fail(error); return data.map(r => ({ id: r.id, data: r.data }));
+    }
+    if (col === 'orders') {
+      const { data, error } = await sb.from('order_docs').select('uid,data');
+      if (error) throw fail(error); return data.map(r => ({ id: r.uid, data: { list: r.data.list || [] } }));
+    }
+    if (col === 'subs') {
+      const { data, error } = await sb.from('subs').select('id,email,created_at');
+      if (error) throw fail(error); return data.map(r => ({ id: String(r.id), data: { email: r.email, at: Date.parse(r.created_at) } }));
+    }
+    return [];
+  }
+
+  // ---- writes ----
+  async function writeDoc(path, value, mode) {
+    const [col, id, ...rest] = path.split('/');
+    if (col === 'products') {
+      if (mode === 'delete') { const { error } = await sb.from('products').delete().eq('id', id); if (error) throw fail(error); return; }
+      let data = value;
+      if (mode === 'update') { const cur = await readDoc(path); if (!cur) throw new Error('missing'); data = { ...cur, ...value }; }
+      const { error } = await sb.from('products').upsert({ id, data, updated_at: new Date().toISOString() });
+      if (error) throw fail(error); return;
+    }
+    if (col === 'settings') {
+      let data = value;
+      if (mode === 'update') { const cur = await readDoc(path); data = { ...(cur || {}), ...value }; }
+      const { error } = await sb.from('settings').upsert({ id, data, updated_at: new Date().toISOString() });
+      if (error) throw fail(error); return;
+    }
+    if (col === 'orders' && id === uid && !isAdminPage) {
+      // customer placing an order: send only orders the server has not seen yet
+      const known = new Set(((await getMy(true)).list || []).map(o => o.ref));
+      for (const o of (value.list || [])) {
+        if (known.has(o.ref)) continue;
+        const { error } = await sb.rpc('place_order', { p_uid: uid, p_token: tok, p_order: o });
+        if (error) throw fail(error);
+      }
+      myCache = null; return;
+    }
+    if (col === 'orders') {
+      const { data: cur, error: e1 } = await sb.from('order_docs').select('data').eq('uid', id).maybeSingle();
+      if (e1) throw fail(e1); if (!cur) throw new Error('order not found');
+      const { error } = await sb.from('order_docs').update({ data: { ...cur.data, list: value.list || [] }, updated_at: new Date().toISOString() }).eq('uid', id);
+      if (error) throw fail(error); return;
+    }
+    if (col === 'track') {
+      if (!isAdminPage) return; // the server writes tracking when an order is placed
+      const { error } = await sb.from('track').upsert({ ref: id, data: value, updated_at: new Date().toISOString() });
+      if (error) throw fail(error); return;
+    }
+    if (col === 'subs') {
+      const { error } = await sb.rpc('add_sub', { p_email: (value && value.email) || '' });
+      if (error) throw fail(error); return;
+    }
+    if (col === 'data' && id === 'users' && rest[0] === uid && rest[1] === 'profile') {
+      const { error } = await sb.rpc('save_my_profile', { p_uid: uid, p_token: tok, p_profile: value || {} });
+      if (error) throw fail(error); if (myCache) myCache.profile = value; return;
+    }
+    throw new Error('Not allowed');
+  }
+
+  // ---- live updates: refresh after every write and every 20 seconds ----
+  const listeners = [];
+  async function run(l) {
+    try { l.cb(l.col ? colSnap(await readCol(l.col)) : docSnap(l.doc.split('/').pop(), await readDoc(l.doc))); }
+    catch (e) { if (l.err) l.err(e); }
+  }
+  const refreshAll = () => listeners.forEach(run);
+  setInterval(() => { if (!document.hidden) refreshAll(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAll(); });
+  const listen = l => { listeners.push(l); run(l); return () => { const i = listeners.indexOf(l); if (i >= 0) listeners.splice(i, 1); }; };
+  const after = p => p.then(r => { setTimeout(refreshAll, 50); return r; });
+
+  const doc = path => ({
+    id: path.split('/').pop(),
+    get: async () => docSnap(path.split('/').pop(), await readDoc(path)),
+    set: v => after(writeDoc(path, v, 'set')),
+    update: v => after(writeDoc(path, v, 'update')),
+    delete: () => after(writeDoc(path, null, 'delete')),
+    onSnapshot: (cb, err) => listen({ doc: path, cb, err })
+  });
+  const db = {
+    doc,
+    collection: col => ({
+      doc: id => doc(col + '/' + (id || ('p-' + crypto.randomUUID().slice(0, 8)))),
+      onSnapshot: (cb, err) => listen({ col, cb, err })
+    })
+  };
+
+  // ---- admin sign-in ----
+  let adminState = null; // {user, isAdmin}
+  async function checkAdmin() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return { user: null, isAdmin: false };
+    const { data } = await sb.rpc('is_admin');
+    return { user: session.user, isAdmin: !!data };
+  }
+  function gateForm(msg) {
+    const g = document.getElementById('gate'); if (!g) return;
+    g.innerHTML = `<span id="gateT" hidden></span><span id="gateP" hidden></span><img src="/logo.png" alt="Highno28" style="height:64px">
+      <h2 style="margin:6px 0 0">Store admin</h2>
+      <p id="gMsg" style="margin:0;max-width:340px">${msg || 'Sign in with your admin email and password.'}</p>
+      <form id="gForm" style="display:grid;gap:10px;width:min(340px,90vw);text-align:left">
+        <label style="display:grid;gap:4px;font-weight:600">Email<input id="gEmail" type="email" required autocomplete="username" style="font:16px inherit;padding:12px;border:1px solid #d5dbe6;border-radius:12px"></label>
+        <label style="display:grid;gap:4px;font-weight:600">Password<input id="gPass" type="password" required minlength="8" autocomplete="current-password" style="font:16px inherit;padding:12px;border:1px solid #d5dbe6;border-radius:12px"></label>
+        <button class="btn" type="submit" id="gGo" style="justify-content:center;background:linear-gradient(90deg,#3b5bdb,#7b5cff);color:#fff;border:0;min-height:46px">Sign in</button>
+        <button type="button" id="gMode" style="background:none;border:0;color:#5b4bd6;font-weight:700;cursor:pointer">First time? Create your admin account</button>
+      </form>
+      <a href="/" style="color:#5b6b85">Back to the store</a>`;
+    let signup = false;
+    const msgEl = document.getElementById('gMsg');
+    document.getElementById('gMode').onclick = () => {
+      signup = !signup;
+      document.getElementById('gGo').textContent = signup ? 'Create account' : 'Sign in';
+      document.getElementById('gMode').textContent = signup ? 'Already have an account? Sign in' : 'First time? Create your admin account';
+      document.getElementById('gPass').autocomplete = signup ? 'new-password' : 'current-password';
+      msgEl.textContent = signup ? 'Choose a password of at least 8 characters. After you create it, the store owner turns on admin access for this account.' : 'Sign in with your admin email and password.';
+    };
+    document.getElementById('gForm').onsubmit = async e => {
+      e.preventDefault();
+      const email = document.getElementById('gEmail').value.trim(), password = document.getElementById('gPass').value;
+      const btn = document.getElementById('gGo'); btn.disabled = true; msgEl.textContent = signup ? 'Creating your account…' : 'Signing in…';
+      try {
+        if (signup) {
+          const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + '/admin.html' } });
+          if (error) throw error;
+          if (!data.session) { msgEl.innerHTML = 'Account created for <b>' + email.replace(/</g, '&lt;') + '</b>. Admin access still has to be turned on for it, then you can sign in here.'; btn.disabled = false; return; }
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+        }
+        location.reload();
+      } catch (err) {
+        const m = err.message || 'Could not sign in';
+        msgEl.textContent = /confirm/i.test(m) ? 'This account is waiting for admin access to be turned on.' : /invalid/i.test(m) ? 'That email and password don’t match.' : m;
+        btn.disabled = false;
+      }
+    };
+  }
+  function signOutButton(email) {
+    const b = document.createElement('button');
+    b.textContent = 'Sign out' + (email ? ' (' + email + ')' : '');
+    b.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9999;padding:9px 14px;border-radius:999px;border:1px solid #d5dbe6;background:#fff;color:#0b1730;font:600 13px system-ui,sans-serif;box-shadow:0 6px 20px #0b173022;cursor:pointer';
+    b.onclick = async () => { await sb.auth.signOut(); location.reload(); };
+    document.body.appendChild(b);
+  }
+
+  const userApi = {
+    id: async () => (isAdminPage ? ((adminState && adminState.user && adminState.user.id) || null) : uid),
+    me: async () => (isAdminPage && adminState && adminState.user ? { name: (adminState.user.email || '').split('@')[0] } : null),
+    canEdit: async () => !!(adminState && adminState.isAdmin),
+    isOwner: async () => !!(adminState && adminState.isAdmin)
+  };
+  const assets = {
+    upload: async file => {
+      const ext = ((file.name || '').split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'bin';
+      const id = 'sb-' + crypto.randomUUID() + '.' + ext;
+      const { error } = await sb.storage.from('media').upload(id, file, { contentType: file.type || undefined, upsert: false });
+      if (error) throw fail(error);
+      return { id };
+    }
+  };
+
+  const ready = (async () => {
+    if (!isAdminPage) return;
+    adminState = await checkAdmin();
+    if (!adminState.user) { const wait = () => (document.getElementById('gate') ? gateForm() : setTimeout(wait, 50)); wait(); return 'signin'; }
+    const addBtn = () => (document.body ? signOutButton(adminState.user.email) : setTimeout(addBtn, 50)); addBtn();
+    return adminState.isAdmin ? 'admin' : 'notadmin';
+  })();
+
+  window.claude = {
+    use: async name => {
+      const state = await ready;
+      if (state === 'signin') return new Promise(() => {}); // wait on the sign-in form
+      if (name === 'db') return db;
+      if (name === 'user') return userApi;
+      if (name === 'assets') return isAdminPage ? assets : null;
+      return null;
+    }
+  };
 })();
