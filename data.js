@@ -195,7 +195,10 @@
         if (signup) {
           const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + '/admin.html' } });
           if (error) throw error;
-          if (!data.session) { msgEl.innerHTML = 'Account created for <b>' + email.replace(/</g, '&lt;') + '</b>. Admin access still has to be turned on for it, then you can sign in here.'; btn.disabled = false; return; }
+          if (!data.session) {
+            const r = await sb.auth.signInWithPassword({ email, password });
+            if (r.error) { msgEl.innerHTML = 'Account created for <b>' + email.replace(/</g, '&lt;') + '</b>. Admin access still has to be turned on for it, then you can sign in here.'; btn.disabled = false; return; }
+          }
         } else {
           const { error } = await sb.auth.signInWithPassword({ email, password });
           if (error) throw error;
