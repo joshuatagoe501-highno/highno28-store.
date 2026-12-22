@@ -256,6 +256,10 @@
         }
       } catch (e) {}
       window.H28_signedIn = !!customer;
+      if (/[?&](welcome|reset)=1/.test(location.search) && location.hash !== '#account') {
+        if (/[?&]welcome=1/.test(location.search)) history.replaceState(null, '', location.pathname + '#account'); else location.hash = '#account';
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
       return;
     }
     adminState = await checkAdmin();
@@ -302,6 +306,16 @@
   function renderAuth() {
     const box = document.getElementById('authBox'); if (!box) return;
     if (!document.getElementById('authCss')) { const st = document.createElement('style'); st.id = 'authCss'; st.textContent = AUTH_CSS; document.head.appendChild(st); }
+    if (customer && /[?&]reset=1/.test(location.search)) {
+      box.innerHTML = `<div class="ab"><h3>Choose a new password</h3><form id="abNew"><label>New password<input id="abNP" type="password" minlength="8" autocomplete="new-password" required></label><button class="go" type="submit">Save new password</button><div class="msg" id="abMsg"></div></form></div>`;
+      document.getElementById('abNew').onsubmit = async e => {
+        e.preventDefault(); const msg = document.getElementById('abMsg');
+        const { error } = await sb.auth.updateUser({ password: document.getElementById('abNP').value });
+        if (error) { msg.className = 'msg err'; msg.textContent = friendly(error.message); return; }
+        location.replace(location.origin + '/#account');
+      };
+      return;
+    }
     if (customer) {
       const m = customer.user_metadata || {};
       box.innerHTML = `<div class="abar"><span>Signed in as <b>${escH(m.name || customer.email || customer.phone)}</b>${m.name ? ` · <span style="color:var(--soft)">${escH(customer.email || customer.phone || '')}</span>` : ''}</span><button type="button" id="abOut">Sign out</button></div>`;
@@ -310,7 +324,7 @@
     }
     if (pending) {
       const who = pending.email || pending.phone;
-      box.innerHTML = `<div class="ab"><h3>Enter your code</h3><p>We sent a 6-digit code to <b>${escH(who)}</b>. It can take a minute to arrive${pending.email ? '. Check your spam folder too' : ''}.</p>
+      box.innerHTML = `<div class="ab"><h3>${pending.email ? 'Check your email' : 'Enter your code'}</h3><p>${pending.email ? `We sent an email to <b>${escH(who)}</b>. Tap the link in it, or enter the code from it below. Check your spam folder too.` : `We sent a 6-digit code to <b>${escH(who)}</b>. It can take a minute to arrive.`}</p>
         <form id="abCode"><label>Code<input id="abOtp" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
         ${pending.kind === 'reset' ? '<label>New password<input id="abNewPass" type="password" minlength="8" autocomplete="new-password" required></label>' : ''}
         <button class="go" type="submit">${pending.kind === 'reset' ? 'Set new password' : 'Confirm'}</button>
@@ -363,6 +377,11 @@
       const btn = e.target.querySelector('.go'); btn.disabled = true; msg.className = 'msg'; msg.textContent = 'One moment…';
       try {
         if (isReset) {
+          if (idObj.email) {
+            const { error } = await sb.auth.resetPasswordForEmail(idObj.email, { redirectTo: location.origin + '/?reset=1' });
+            if (error) throw error;
+            msg.className = 'msg'; msg.innerHTML = 'We sent a link to <b>' + escH(idObj.email) + '</b>. Open it on this phone or computer to choose a new password.'; btn.disabled = false; return;
+          }
           const { error } = await sb.auth.signInWithOtp({ ...idObj, options: { shouldCreateUser: false } });
           if (error) throw error;
           pending = { kind: 'reset', ...idObj }; renderAuth(); return;
@@ -370,7 +389,7 @@
         const password = document.getElementById('abPass').value;
         if (isUp) {
           const name = document.getElementById('abName').value.trim();
-          const { data, error } = await sb.auth.signUp({ ...idObj, password, options: { data: { name }, emailRedirectTo: location.origin + '/#account' } });
+          const { data, error } = await sb.auth.signUp({ ...idObj, password, options: { data: { name }, emailRedirectTo: location.origin + '/?welcome=1' } });
           if (error) throw error;
           if (data.session) { location.hash = '#account'; location.reload(); return; }
           if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('already registered');
