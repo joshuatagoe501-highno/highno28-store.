@@ -245,6 +245,13 @@
     }
   };
 
+  // ---- real customer reviews (only verified buyers of delivered orders can write one) ----
+  window.H28_reviews = {
+    async all() { const { data, error } = await sb.from('reviews').select('id,product_id,name,rating,body,created_at').order('created_at', { ascending: false }).limit(2000); if (error) throw fail(error); return data || []; },
+    async add(ref, pid, rating, body) { await ready; const { error } = await sb.rpc('add_review', { p_uid: uid, p_token: tok, p_ref: ref, p_product: pid, p_rating: rating, p_body: body || '' }); if (error) throw fail(error); },
+    async remove(id) { const { error } = await sb.from('reviews').delete().eq('id', id); if (error) throw fail(error); }
+  };
+
   const ready = (async () => {
     if (!isAdminPage) {
       try {
@@ -264,6 +271,7 @@
         }
       } catch (e) {}
       window.H28_signedIn = !!customer;
+      try { const hi = () => { const el = document.getElementById('acctHi'); if (!el) return setTimeout(hi, 50); const m = (customer && customer.user_metadata) || {}; el.textContent = customer ? 'Hello, ' + (String(m.first_name || m.name || '').trim().split(' ')[0] || 'there') : 'Hello, sign in'; }; hi(); } catch (e) {}
       if (/[?&](welcome|reset)=1/.test(location.search) && location.hash !== '#account') {
         if (/[?&]welcome=1/.test(location.search)) history.replaceState(null, '', location.pathname + '#account'); else location.hash = '#account';
         window.dispatchEvent(new HashChangeEvent('hashchange'));
