@@ -2,6 +2,10 @@
  "cleanUrls": false,
  "rewrites": [
   {
+   "source": "/_blob/02b42752bcf46c8c73470691771913b4",
+   "destination": "/media/02b42752bcf46c8c73470691771913b4.jpg"
+  },
+  {
    "source": "/_blob/02c23f2f6dcf051dfac93ab276c75b9c",
    "destination": "/media/02c23f2f6dcf051dfac93ab276c75b9c.mp4"
   },
@@ -12,6 +16,10 @@
   {
    "source": "/_blob/06427314671c6e5ad12d609ce3d9c9f4",
    "destination": "/media/06427314671c6e5ad12d609ce3d9c9f4.jpg"
+  },
+  {
+   "source": "/_blob/0cc75142d5dd523a15a273706efa96a4",
+   "destination": "/media/0cc75142d5dd523a15a273706efa96a4.jpg"
   },
   {
    "source": "/_blob/1172abd01b696b573754df5c4786ea99",
@@ -130,6 +138,10 @@
    "destination": "/media/8f3713f0998e50d73b2ce5ada596f781.jpg"
   },
   {
+   "source": "/_blob/973769c3fc8994d7ddceb2433053ce8c",
+   "destination": "/media/973769c3fc8994d7ddceb2433053ce8c.jpg"
+  },
+  {
    "source": "/_blob/9d1ab52b1ed3b0283fdf8dde1e15e1ce",
    "destination": "/media/9d1ab52b1ed3b0283fdf8dde1e15e1ce.jpg"
   },
@@ -148,6 +160,10 @@
   {
    "source": "/_blob/ac69916bd8ed8cacc7c8b84ef2ba3578",
    "destination": "/media/ac69916bd8ed8cacc7c8b84ef2ba3578.jpg"
+  },
+  {
+   "source": "/_blob/aef11b11a882457447395454d5106692",
+   "destination": "/media/aef11b11a882457447395454d5106692.jpg"
   },
   {
    "source": "/_blob/b78e71875fd8c3196c66031e336f5079",
